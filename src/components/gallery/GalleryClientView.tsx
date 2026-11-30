@@ -269,42 +269,26 @@ export function GalleryClientView() {
 
   return (
     <>
-      {/* 1. Cinematic Luxury Hero: Clean 16:10 Mobile Architecture Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
-      <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[78svh] bg-midnight text-alabaster md:pt-36 md:pb-16 overflow-hidden">
+      {/* 1. Cinematic Luxury Hero: Clean 16:10 Mobile Gallery Exhibition Showcase (< md), Full Bleed Gradient-Free Desktop (md+) */}
+      <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] bg-midnight text-alabaster md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
         <div
           aria-hidden="true"
           className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
         >
           <div className="relative w-full h-full animate-cinematic-zoom">
             <Image
-              src="/images/gallery/hero-gallery-luxury.jpg"
-              alt="Twilight architectural view of Shakuntala Palace Puri with illuminated balconies and blue-glass atrium"
+              src="/images/gallery/hero-gallery-archive.jpg"
+              alt="Curated coastal photography exhibition hallway inside Shakuntala Palace Puri featuring framed Golden Beach, temple, and balcony scenes"
               fill
               priority
-              quality={95}
+              unoptimized
               sizes="100vw"
               className="object-cover object-center"
             />
           </div>
-
-          {/* Mobile bottom lip blend smoothly anchoring photo to midnight editorial stage */}
-          <div
-            aria-hidden="true"
-            className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
-          />
         </div>
 
-        {/* Desktop Left Deep Ocean Teal Gradient Scrim & Subtle Bottom Vignette (keeps right building architecture bright & clear) */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/35 via-38% to-transparent pointer-events-none z-[1]"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute inset-0 bg-gradient-to-t from-midnight/65 via-transparent to-midnight/25 pointer-events-none z-[1]"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-10 sm:pt-4 sm:pb-12 md:py-0">
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-4 pb-10 sm:pt-5 sm:pb-12 md:py-0">
           <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/85 mb-2.5 sm:mb-3">
             <Link href="/" className="hover:text-brass transition-colors">
               Home
