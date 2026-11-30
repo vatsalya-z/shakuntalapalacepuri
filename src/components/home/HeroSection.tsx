@@ -24,30 +24,27 @@ export function HeroSection() {
     if (prefersReducedMotion || !heroRef.current || !bgRef.current) return;
 
     const ctx = gsap.context(() => {
-      // 1. Subtle GSAP image reveal on mount
+      // 1. Subtle GSAP scale reveal without hiding LCP opacity
       gsap.fromTo(
         bgRef.current,
-        { opacity: 0.35, scale: 1.07 },
+        { scale: 1.04 },
         {
-          opacity: 1,
           scale: 1,
-          duration: 1.6,
+          duration: 1.4,
           ease: "power2.out",
         }
       );
 
-      // 2. Headline and CTA stagger reveal
+      // 2. Micro-motion entrance preserving immediate LCP visibility (opacity: 1)
       if (headlineRef.current) {
         gsap.fromTo(
           headlineRef.current.children,
-          { y: 20, opacity: 0 },
+          { y: 12 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.9,
-            stagger: 0.12,
+            duration: 0.7,
+            stagger: 0.08,
             ease: "power3.out",
-            delay: 0.15,
           }
         );
       }

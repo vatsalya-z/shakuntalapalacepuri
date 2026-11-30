@@ -16,15 +16,16 @@ export function EditorialReveal({
   delay = 0,
   immediate = false,
 }: EditorialRevealProps) {
+  // Never emit opacity: 0 in SSR HTML so text is immediately crawlable and LCP-ready
   if (immediate) {
     return (
       <span className={`block overflow-hidden ${className}`}>
         <motion.span
           className="block"
-          initial={{ y: "105%", opacity: 0.001 }}
+          initial={false}
           animate={{ y: "0%", opacity: 1 }}
           transition={{
-            duration: 0.85,
+            duration: 0.55,
             delay,
             ease: [0.22, 1, 0.36, 1],
           }}
@@ -39,11 +40,11 @@ export function EditorialReveal({
     <span className={`block overflow-hidden ${className}`}>
       <motion.span
         className="block"
-        initial={{ y: "102%", opacity: 0.001 }}
+        initial={false}
         whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{
-          duration: 0.8,
+          duration: 0.6,
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}

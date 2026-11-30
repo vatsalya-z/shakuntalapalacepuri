@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
@@ -151,6 +150,7 @@ export function LocationFaqSection() {
                       type="button"
                       onClick={() => setOpenFaqId(isOpen ? "" : faq.id)}
                       aria-expanded={isOpen}
+                      aria-controls={`home-faq-panel-${faq.id}`}
                       className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left"
                     >
                       <span className="font-serif text-lg sm:text-xl font-medium text-obsidian leading-snug">
@@ -163,24 +163,20 @@ export function LocationFaqSection() {
                       />
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{
-                            duration: 0.25,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm leading-relaxed text-umber border-t border-obsidian/8 pt-3">
-                            {faq.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Keep all FAQ answers mounted in SSR DOM for search & AI crawlers */}
+                    <div
+                      id={`home-faq-panel-${faq.id}`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm leading-relaxed text-umber border-t border-obsidian/8 pt-3">
+                          {faq.answer}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

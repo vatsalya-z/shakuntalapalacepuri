@@ -36,10 +36,10 @@ export function DistanceLocationGuide() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Title + Maps CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3 space-y-4"
           >
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-terracotta">
@@ -67,10 +67,10 @@ export function DistanceLocationGuide() {
 
           {/* Center Column: Clean 8-Row Editorial Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 rounded-2xl bg-alabaster/95 hairline-border divide-y divide-obsidian/10 shadow-[0_14px_34px_-22px_rgba(16,45,47,0.18)] overflow-hidden"
           >
             {HOTEL_BRAND.distances.map((item, idx) => {
@@ -109,10 +109,10 @@ export function DistanceLocationGuide() {
 
           {/* Right Column: Shakuntala Palace Front Building Photo */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4"
           >
             <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.28)]">

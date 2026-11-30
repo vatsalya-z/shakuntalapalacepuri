@@ -32,10 +32,10 @@ export function HospitalityIntro() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Top Editorial 2-Column Intro */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12 border-b border-obsidian/10"
         >
           <div className="lg:col-span-6 space-y-3">
@@ -66,12 +66,12 @@ export function HospitalityIntro() {
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.6,
-                  delay: idx * 0.08,
+                  duration: 0.5,
+                  delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="flex items-start gap-4"

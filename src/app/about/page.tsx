@@ -15,7 +15,7 @@ import {
   Sun,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { ABOUT_METADATA, SITE_URL } from "@/lib/seo-config";
+import { ABOUT_METADATA, SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 import {
   GUEST_VOICES,
   HOTEL_BRAND,
@@ -25,46 +25,30 @@ import {
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: ABOUT_METADATA.title,
   description: ABOUT_METADATA.description,
+  path: "/about",
   keywords: ABOUT_METADATA.keywords,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: ABOUT_METADATA.title,
-    description: ABOUT_METADATA.description,
-    url: `${SITE_URL}/about`,
-    images: [
-      {
-        url: "/images/gmb/shakuntala-real-2.jpg",
-        width: 1200,
-        height: 800,
-        alt: "Daytime facade of Shakuntala Palace Puri",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: ABOUT_METADATA.title,
-    description: ABOUT_METADATA.description,
-    images: ["/images/gmb/shakuntala-real-2.jpg"],
-  },
-};
+  image: "/images/hero-shakuntala-palace-hd.jpg",
+  imageAlt:
+    "Golden Beach sunrise near Shree Jagannath Temple — Shakuntala Palace Puri",
+  imageWidth: 1920,
+  imageHeight: 1080,
+});
 
 const HOSPITALITY_PILLARS = [
   {
     icon: Sun,
     title: "Steps from Golden Beach",
     detail:
-      "Located on quiet Gopal Ballabh Road in Swargadwar, placing early-morning Bay of Bengal sea walks just 300 metres from our gate.",
+      "Located on quiet Gopal Ballabh Road in Swargadwar, placing early-morning Bay of Bengal sea walks just 100 metres (2 minutes) from our gate.",
   },
   {
     icon: Sparkles,
     title: "Shree Jagannath Darshan Support",
     detail:
-      "Practical guidance on temple darshan windows, Singhadwara auto/car drops (2.2 km), and Mahaprasad timings for visiting families.",
+      "Practical guidance on temple darshan windows, Singhadwara auto/car drops (2.0 km), and Mahaprasad timings for visiting families.",
   },
   {
     icon: ArrowUpDown,
@@ -85,8 +69,40 @@ export default function AboutPage() {
     "Namaste Shakuntala Palace Puri! I am reading your About page and would like help selecting a room for my Puri stay."
   )}`;
 
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#webpage`,
+        url: `${SITE_URL}/about`,
+        name: ABOUT_METADATA.title,
+        description: ABOUT_METADATA.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#hotel` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About Us",
+            item: `${SITE_URL}/about`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
       {/* 1. Immersive About Hero Canvas (Using User-Provided 4K Puri Beach & Temple Sunset - Zero Gradients, Pure Photo Clarity) */}
       <section className="relative min-h-[56svh] md:min-h-[66svh] w-full overflow-hidden flex items-center text-alabaster">
         <div

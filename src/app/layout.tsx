@@ -6,8 +6,14 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
-import { SEO_METADATA, SITE_URL } from "@/lib/seo-config";
+import {
+  BING_VERIFICATION_TOKEN,
+  GSC_VERIFICATION_TOKEN,
+  SEO_METADATA,
+  SITE_URL,
+} from "@/lib/seo-config";
 import { HotelJsonLd } from "@/components/seo/HotelJsonLd";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { BookingProvider } from "@/components/booking/BookingContext";
 import { Navbar } from "@/components/layout/Navbar";
@@ -91,6 +97,12 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
     title: HOTEL_BRAND.name,
   },
+  verification: {
+    ...(GSC_VERIFICATION_TOKEN ? { google: GSC_VERIFICATION_TOKEN } : {}),
+    ...(BING_VERIFICATION_TOKEN
+      ? { other: { "msvalidate.01": BING_VERIFICATION_TOKEN } }
+      : {}),
+  },
   other: {
     "geo.region": "IN-OR",
     "geo.placename": "Puri, Odisha",
@@ -135,6 +147,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-ivory text-obsidian font-sans antialiased">
         <HotelJsonLd />
+        <GoogleAnalytics />
         <MotionProvider>
           <BookingProvider>
             <Navbar />

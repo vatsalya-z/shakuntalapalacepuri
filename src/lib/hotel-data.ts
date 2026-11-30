@@ -843,3 +843,57 @@ export const FAQS: FaqItem[] = [
       "Direct reservations through our official website or WhatsApp concierge receive transparent direct rates, priority allocation of upper-floor balcony rooms, flexible pilgrim timing support, and zero intermediary fees.",
   },
 ];
+
+export const ROOMS_FAQS: FaqItem[] = [
+  {
+    id: "rooms-sea-view",
+    question: "Which room categories at Shakuntala Palace have sea-view or private balconies?",
+    answer:
+      "Five of our six categories—Partial Sea-View Balcony Room, Coastal Deluxe King Room, Kalinga Heritage Balcony Double, Executive Cove-Lit King Room, and Grand Four-Bed Palace Family Suite—feature private attached balconies or balcony access. Guests in upper-floor Partial Sea-View Balcony Rooms also enjoy a coastal glimpse toward Golden Beach.",
+  },
+  {
+    id: "rooms-family-beds",
+    question: "Do you have dedicated 3-bed or 4-bed family rooms without extra floor mattresses?",
+    answer:
+      "Yes. Our Teak Ceiling Triple Family Room (370 sq.ft) includes one King bed plus one permanent Single bed for 3–4 guests, and our Grand Four-Bed Palace Family Suite (460 sq.ft) includes two full Double beds plus a lounge sofa comfortably accommodating 4–5 family members.",
+  },
+  {
+    id: "rooms-elevator",
+    question: "Are upper-floor rooms accessible by lift for senior citizens?",
+    answer:
+      "Yes. A modern passenger elevator serves all upper room floors from the ground reception and courtyard parking level, making every room tier comfortable for senior pilgrims and guests with luggage.",
+  },
+  {
+    id: "rooms-inclusions",
+    question: "What amenities are included in direct room tariffs?",
+    answer:
+      "Every room at Shakuntala Palace includes air conditioning, ceiling fan, attached Western bathroom with 24/7 hot geyser water, LED television, complimentary Wi-Fi, bedside intercom, daily housekeeping, and fresh cotton linens.",
+  },
+];
+
+export const SERVICES_FAQS: FaqItem[] = [
+  {
+    id: "services-early-train",
+    question: "Do you assist guests arriving on early-morning Puri Express trains before 12:00 PM check-in?",
+    answer:
+      "Yes. Our 24/7 front desk on Gopal Ballabh Road welcomes early-train arrivals with complimentary secure luggage storage and wash-up support, and prioritizes early check-in whenever clean rooms become ready.",
+  },
+  {
+    id: "services-airport-pickup",
+    question: "How far is Shakuntala Palace from Puri Railway Station and Bhubaneswar Airport?",
+    answer:
+      "Puri Railway Station (PURI) is 3.2 km away (around 10 minutes by car or auto-rickshaw), and Biju Patnaik International Airport (BBI) in Bhubaneswar is 62 km away (around 90 minutes via NH-316). Both pickups can be pre-arranged via our WhatsApp concierge.",
+  },
+  {
+    id: "services-darshan",
+    question: "Does the hotel help with Shree Jagannath Temple darshan timings and Konark trips?",
+    answer:
+      "Yes. While temple tickets and shrines operate independently, our reception team guides guests daily on Mangal Alati and Sandhya Darshan windows, Mahaprasad etiquette, and arranges private AC cars to Shree Jagannath Temple (2.0 km), Konark Sun Temple (36 km), Raghurajpur (14 km), and Chilika Lake (48 km).",
+  },
+  {
+    id: "services-parking-wifi",
+    question: "Does Shakuntala Palace provide on-site car parking near Swargadwar?",
+    answer:
+      "Yes. Guests traveling in private vehicles enjoy dedicated on-site courtyard parking at the property along with complimentary Wi-Fi and generator backup.",
+  },
+];

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { HOTEL_BRAND, SUITES } from "@/lib/hotel-data";
-import { SITE_URL } from "@/lib/seo-config";
+import { SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 import { BlogSidebarCta } from "@/components/blog/BlogSidebarCta";
 
@@ -30,32 +30,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) {
-    return { title: "Article Not Found" };
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: true },
+    };
   }
 
-  return {
+  return buildPageMetadata({
     title: post.title,
-    description: post.excerpt,
+    description: post.excerpt.length > 158 ? `${post.excerpt.slice(0, 155).trim()}...` : post.excerpt,
+    path: `/blog/${post.slug}`,
     keywords: post.seoKeywords,
-    alternates: {
-      canonical: `${SITE_URL}/blog/${post.slug}`,
-    },
-    openGraph: {
-      type: "article",
-      publishedTime: post.publishedAt,
-      title: `${post.title} | ${HOTEL_BRAND.name}`,
-      description: post.excerpt,
-      url: `${SITE_URL}/blog/${post.slug}`,
-      images: [
-        {
-          url: post.coverImage,
-          width: 1600,
-          height: 1000,
-          alt: post.coverAlt,
-        },
-      ],
-    },
-  };
+    image: post.coverImage,
+    imageAlt: post.coverAlt,
+    imageWidth: 1600,
+    imageHeight: 1000,
+    absoluteTitle: post.title.length > 52,
+    type: "article",
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function BlogArticlePage({ params }: BlogPostPageProps) {
@@ -78,16 +71,18 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
     image: `${SITE_URL}${post.coverImage}`,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
+    inLanguage: "en-IN",
+    keywords: post.seoKeywords.join(", "),
+    about: { "@id": `${SITE_URL}/#hotel` },
     author: {
       "@type": "Organization",
       name: post.author,
     },
-    publisher: {
-      "@type": "Hotel",
-      name: HOTEL_BRAND.fullName,
-      url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#hotel` },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
     },
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
 
   const breadcrumbSchema = {
@@ -259,7 +254,7 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-obsidian/10">
                 <Link
                   href="/blog"
                   className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-deep-sea hover:text-terracotta transition-colors"
@@ -267,6 +262,15 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                   <ArrowLeft className="h-4 w-4" />
                   Back to All Puri Journal Stories
                 </Link>
+
+                <div className="flex flex-wrap items-center gap-4 text-xs font-mono uppercase tracking-[0.14em] text-driftwood">
+                  <Link href="/services" className="hover:text-deep-sea transition-colors">
+                    Transfers &amp; Darshan Concierge →
+                  </Link>
+                  <Link href="/contact" className="hover:text-deep-sea transition-colors">
+                    Directions &amp; Desk →
+                  </Link>
+                </div>
               </div>
             </div>
 

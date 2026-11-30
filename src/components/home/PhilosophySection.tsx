@@ -41,7 +41,7 @@ export function PhilosophySection() {
                     Swargadwar Coastal Quarter
                   </p>
                   <p className="text-xs text-driftwood mt-0.5">
-                    300m from Puri Sea Beach · 2.2 km to Temple
+                    100 m from Golden Beach · 2.0 km to Temple
                   </p>
                 </div>
               </div>

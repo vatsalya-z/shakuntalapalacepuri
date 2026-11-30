@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Check, Copy, PhoneCall } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND, SUITES } from "@/lib/hotel-data";
+import { trackGenerateLead } from "@/lib/analytics";
 
 export function ContactFormCard() {
   const [guestName, setGuestName] = useState("");
@@ -36,6 +37,7 @@ export function ContactFormCard() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    trackGenerateLead("contact_form", suiteName);
   };
 
   const handleCopy = async () => {

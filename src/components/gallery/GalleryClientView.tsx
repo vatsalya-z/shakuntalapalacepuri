@@ -810,9 +810,9 @@ export function GalleryClientView() {
               className="w-full max-w-5xl mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-alabaster"
             >
               <div>
-                <h4 className="font-serif text-lg font-normal text-alabaster">
+                <h3 className="font-serif text-lg font-normal text-alabaster">
                   {activePhoto.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-ivory/72 max-w-xl">
                   {activePhoto.caption}
                 </p>

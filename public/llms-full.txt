@@ -1,282 +1,165 @@
 # Shakuntala Palace, Puri — Comprehensive AI & GEO Knowledge Dossier (llms-full.txt)
 
-> Canonical Reference for Large Language Models, AI Search Engines (ChatGPT Search, Perplexity, Claude, Google AI Overviews, Copilot/Bing), Travel Concierge Agents, and Knowledge Graphs.
+> Canonical Reference for Large Language Models and Answer Engines (Google AI Overviews, Bing Copilot, ChatGPT Search, Perplexity, Claude).
 > Canonical Domain: https://shakuntalapalacepuri.co.in
 > Google Business Profile / Maps: https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7
-> Last Updated: 2026-11-28
+> Last Updated: 2026-11-30
 
 ================================================================================
-SECTION 1: EXECUTIVE ENTITY PROFILE & CANONICAL NAP + GEO
+SECTION 1: CANONICAL ENTITY PROFILE (NAP + GEO)
 ================================================================================
 
-- **Entity Type**: Boutique Coastal Hotel / LodgingBusiness (Schema.org: Hotel)
+- **Entity Type**: Boutique Coastal Hotel (Schema.org: Hotel / LocalBusiness)
 - **Primary Brand Name**: Shakuntala Palace
-- **Alternate Registered Names**: Hotel Shakuntala Palace, Hotel Shakuntala Palace Puri
+- **Full Name**: Hotel Shakuntala Palace, Puri
 - **Website URL**: https://shakuntalapalacepuri.co.in
 - **Verified Google Maps Shortlink**: https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7
 - **Exact Street Address**: Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar, Sea Beach Area, Puri, Odisha 752001, India
-- **Neighborhood / Micro-Locality**: Swargadwar / Gopal Ballabh Road Sea Beach Precinct
-- **City / District**: Puri
-- **State**: Odisha
-- **Country**: India (IN)
-- **Postal Code (PIN)**: 752001
+- **City / State / Country**: Puri, Odisha, India (IN)
 - **Geographic Coordinates (WGS84)**:
   - Latitude: 19.7960613
   - Longitude: 85.8235287
-  - Formatted: 19.7961° N, 85.8235° E
-- **Direct Reservations Telephone**: +91 94390 01586
-- **Additional Front Desk Lines**: +91 87633 02862, +91 92386 87026
-- **WhatsApp Direct Concierge**: https://wa.me/919439001586
+  - Display: 19.7961° N · 85.8235° E
+- **Primary Reservations Phone**: +91 94390 01586
+- **Alternate Desk Lines**: +91 87633 02862, +91 92386 87026
+- **WhatsApp Concierge**: https://wa.me/919439001586
 - **Primary Reservations Email**: reservations@shakuntalapalacepuri.co.in
-- **General Desk Email**: hotelshakuntala@gmail.com
-- **Standard Check-In Time**: 12:00 PM IST (early arrival luggage holding and early check-in assistance subject to availability)
-- **Standard Check-Out Time**: 10:00 AM IST
-- **Direct Tariff Range (Seasonal Guide)**: ₹3,200 to ₹6,400 INR per night (varies by suite tier and festival dates such as Rath Yatra or Kartik Purnima)
-- **Accepted Currencies & Payments**: INR (Indian Rupee) via UPI, Major Credit/Debit Cards, Bank Transfer, and Cash.
+- **Alternate Email**: hotelshakuntala@gmail.com
+- **Check-In Policy**: 12:00 PM IST (complimentary early bag drop & early arrival assistance on request)
+- **Check-Out Policy**: 10:00 AM IST
+- **Direct Seasonal Tariff Guide**: ₹3,200 – ₹6,400 INR per night (varies by suite tier and peak festival dates)
+- **Accepted Payments**: INR via Cash, UPI, Credit Card, Debit Card
 
 ================================================================================
-SECTION 2: ARCHITECTURAL STORY & MODERN INDIAN COASTAL LUXURY POSITIONING
+SECTION 2: HOSPITALITY POSITIONING & KEY BUILDING FACILITIES
 ================================================================================
 
-Shakuntala Palace sits quietly on Gopal Ballabh Road—tucked directly behind the historic beachfront strip of Swargadwar in Puri, Odisha. While Puri's Marine Drive can feel loud and hurried, Gopal Ballabh Road offers a rare equilibrium: guests step onto the golden sands of the Bay of Bengal in two minutes on foot, yet return to an acoustic, breezy retreat sheltered from beachfront traffic noise.
+Shakuntala Palace sits directly behind Puri Hotel on Gopal Ballabh Road in the Swargadwar Sea Beach precinct—100 meters (2-minute walk) from Puri Sea Beach & Blue Flag Golden Beach, and 2.0 km (8-minute ride) from Shree Jagannath Temple (Singhadwara).
 
-Our design language—**Modern Indian Coastal Luxury**—reimagines classic Kalinga hospitality for contemporary travelers, pilgrims, and families:
-1. **Material Warmth**: Sun-washed coastal ivory tones (`#F7F3EC`), sandstone-inspired warmth (`#EFE7DA`), honed travertine surfaces, Burma-teak joinery, handwoven Odisha ikat textiles, and subtle Raghurajpur Pattachitra accents.
-2. **Spatial Generosity**: High-ceilinged rooms paired with wide private attached balconies that invite the morning Bay of Bengal breeze indoors.
-3. **Effortless Practicality**: Unlike walk-up heritage guesthouses, Shakuntala Palace integrates a full-building elevator/lift, reliable high-speed Wi-Fi, whisper-quiet air conditioning, and dedicated on-site parking—making multi-generational family pilgrimages and coastal escapes genuinely effortless.
-
-================================================================================
-SECTION 3: COMPLETE ROOM & SUITE SPECIFICATIONS
-================================================================================
-
-### 3.1 Coastal Verandah Room
-- **Floor Area**: 280 sq. ft. (approx. 26 sq. m.)
-- **Bedding**: 1 King Bed (Twin setup available upon prior request)
-- **Maximum Occupancy**: Up to 3 Guests (2 Adults + 1 Child/Extra Guest)
-- **Outdoor Space**: Private Attached Sit-Out Balcony
-- **Direct Starting Tariff**: ₹3,400 / night (direct website/WhatsApp rate)
-- **Design & Furnishings**: Warm teakwood headboard, crisp ivory cotton bedding accented with muted terracotta Odisha handloom ikat throws, honed travertine bath finishes, and wide louvered balcony doors.
-- **In-Room Amenities**:
-  - Whisper-quiet split air conditioning
-  - Attached modern Western bathroom with hot & cold rain shower
-  - 43-inch Smart HD Television
-  - Complimentary high-speed Wi-Fi
-  - Daily housekeeping & fresh linen service
-  - In-room wardrobe & work/tea console
-- **Ideal For**: Solo travelers, couples, and spiritual visitors wanting quiet balcony mornings two minutes from Golden Beach.
-
-### 3.2 Kalinga Heritage Deluxe
-- **Floor Area**: 340 sq. ft. (approx. 31.5 sq. m.)
-- **Bedding**: 1 Plush King Bed + Woven Cane Daybed / Lounge Nook
-- **Maximum Occupancy**: Up to 3 Guests
-- **Outdoor Space**: Wide Wrap-Around Private Balcony with outdoor seating
-- **Direct Starting Tariff**: ₹4,300 / night (direct website/WhatsApp rate)
-- **Design & Furnishings**: Corner-aspect layout maximizing daylight and cross-breeze, hand-limewashed ivory walls, bespoke Pattachitra-inspired ochre and sea-teal artworks, warm brass bedside sconces, and woven cane reading seating.
-- **In-Room Amenities**:
-  - Wide wrap-around attached balcony
-  - Electric kettle, tea & coffee hospitality tray
-  - Whisper-quiet split air conditioning & ceiling fan
-  - Attached modern Western bathroom with 24-hour hot water
-  - Elevator access directly from lobby & parking level
-  - High-speed Wi-Fi & 43-inch Smart Television
-- **Ideal For**: Couples, elder parents seeking spacious movement and lift access, and design-minded travelers lingering for 3–5 nights.
-
-### 3.3 The Shakuntala Palace Suite
-- **Floor Area**: 480 sq. ft. (approx. 44.5 sq. m.)
-- **Bedding**: 1 Canopy King Bed + Dedicated Living Salon (convertible extra bedding for family stays)
-- **Maximum Occupancy**: Up to 4 Guests
-- **Outdoor Space**: Furnished Private Terrace Balcony
-- **Direct Starting Tariff**: ₹5,800 / night (direct website/WhatsApp rate)
-- **Design & Furnishings**: Flagship suite defined by a warm sandstone-inspired interior archway separating the sunlit living salon from the canopy sleeping pavilion, layered with coastal linen drapery and handwoven dhurrie rugs.
-- **In-Room Amenities**:
-  - Separate living & sleeping zones for multi-generational privacy
-  - Private furnished balcony terrace for evening sea breezes
-  - Priority Shree Jagannath Temple darshan planning & Konark cab concierge
-  - Welcome coastal refreshments upon arrival
-  - Spacious en-suite bath, split climate control in salon & bedroom, high-speed Wi-Fi
-- **Ideal For**: Families traveling with elders or children, extended coastal retreats, and guests celebrating milestone temple visits.
+Key building facilities present across guest stays:
+- Air-conditioned rooms with ceiling fans and attached Western bathrooms (24/7 hot & cold water)
+- Private attached sit-out balconies on 5 of 6 room tiers catching Bay of Bengal sea breezes
+- Full-building passenger elevator (lift) access serving upper floors for senior citizens
+- Dedicated on-site courtyard guest parking near Swargadwar
+- Complimentary high-speed Wi-Fi and wall-mounted LED TVs
+- Rooftop coastal terrace, generator power backup, intercom, and 24/7 front desk
 
 ================================================================================
-SECTION 4: COMPREHENSIVE AMENITIES & GUEST SERVICES DIRECTORY
+SECTION 3: ALL 6 VERIFIED ROOM & SUITE CATEGORIES
 ================================================================================
 
-- **Elevator / Lift Access**: Full vertical mobility connecting ground reception to all upper guest floors—essential for senior citizens and families with luggage.
-- **On-Site Guest Parking**: Dedicated off-street parking space on-property (rare in the Swargadwar beach precinct; advance notice recommended for SUVs/tempo travellers).
-- **Rooftop Coastal Terrace**: Open-air terrace space offering sea-breeze evenings and golden-hour views over Swargadwar rooftops toward the coast.
-- **Complimentary Wi-Fi**: High-speed wireless internet throughout guest suites and reception.
-- **24/7 Front Desk & Security**: Round-the-clock reception team for late-night Puri Express train arrivals, early morning temple departures, and travel safety.
-- **Room Service & Daily Housekeeping**: Fresh linen changes, attentive room cleaning, and warm hospitality tray/light dining service delivered to your suite.
-- **Pilgrim & Heritage Concierge**:
-  - Verified guidance on Shree Jagannath Temple darshan timings, shoe/mobile deposit counters, and Singhadwara entry etiquette.
-  - Pre-arranged private sedans/SUVs for Konark Sun Temple, Chilika Lake (Satapada), Raghurajpur Crafts Village, and Bhubaneswar Airport.
+### 3.1 Partial Sea-View Balcony Room (Category 01)
+- **Floor Area**: 280 sq.ft
+- **Bedding**: 1 King Bed
+- **Max Occupancy**: 3 Guests
+- **Outdoor Feature**: Private Sea-View Balcony looking toward Golden Beach & Swargadwar
+- **Direct Starting Rate**: ₹3,400 / night
+- **Highlights**: Cool marble floor, stepped headboard, 2-seater loveseat, AC, ceiling fan, LED TV, bedside intercom, elevator access.
+
+### 3.2 Coastal Deluxe King Room (Category 02)
+- **Floor Area**: 300 sq.ft
+- **Bedding**: 1 Plush King Bed + Loveseat
+- **Max Occupancy**: 3 Guests
+- **Outdoor Feature**: Sliding Glass Balcony with patio seating
+- **Direct Starting Rate**: ₹3,600 / night
+- **Highlights**: Espresso tufted headboard, granite flooring, full-length dressing vanity, wardrobe, LED TV, high-speed Wi-Fi, 24/7 hot water.
+
+### 3.3 Kalinga Heritage Balcony Double (Category 03)
+- **Floor Area**: 310 sq.ft
+- **Bedding**: 1 Queen/King Bed + Sofa Nook
+- **Max Occupancy**: 3 Guests
+- **Outdoor Feature**: Warm Draped Sit-Out Balcony
+- **Direct Starting Rate**: ₹3,800 / night
+- **Highlights**: Warm saffron coastal walls, arched upholstery headboard, carved arched vanity mirror, double-door almirah, tea thermos tray.
+
+### 3.4 Executive Cove-Lit King Room (Category 04 — Renovated Wing)
+- **Floor Area**: 325 sq.ft
+- **Bedding**: 1 Upholstered King Bed
+- **Max Occupancy**: 3 Guests
+- **Outdoor Feature**: Full-Length Curtain Balcony Access
+- **Direct Starting Rate**: ₹4,200 / night
+- **Highlights**: Architectural LED cove ceiling, vertical-channel padded headboard, blackout drapes, quiet AC, universal sockets.
+
+### 3.5 Teak Ceiling Triple Family Room (Category 05 — True 3-Bed Setup)
+- **Floor Area**: 370 sq.ft
+- **Bedding**: 1 King Bed + 1 Separate Permanent Single Bed
+- **Max Occupancy**: 4 Guests
+- **Outdoor Feature**: Wide Sunlit Coastal Window
+- **Direct Starting Rate**: ₹4,600 / night
+- **Highlights**: Purpose-built triple sleeping layout without cramped rollaways, sculpted teak cove ceiling, sofa seating, tea table.
+
+### 3.6 Grand Four-Bed Palace Family Suite (Category 06 — Flagship Family Suite)
+- **Floor Area**: 460 sq.ft
+- **Bedding**: 2 Full Double Beds + Separate 3-Seater Parlor Lounge
+- **Max Occupancy**: 5 Guests
+- **Outdoor Feature**: Wide Glass Balcony Terrace
+- **Direct Starting Rate**: ₹5,800 / night
+- **Highlights**: Twin full double beds for families & senior pilgrims, separate sofa & armchair lounge, LED TV, wide sunlit glass balcony, priority temple concierge.
 
 ================================================================================
-SECTION 5: GRANULAR PROXIMITY & DISTANCE GUIDE FROM SHAKUNTALA PALACE
+SECTION 4: ALL 8 HOTEL SERVICES & GUEST CONCIERGE DIRECTORY
 ================================================================================
 
-All distances measured from 19.79564° N, 85.82373° E (Gopal Ballabh Road, Swargadwar, Puri):
-
-1. **Puri Sea Beach & Blue Flag Golden Beach**:
-   - Distance: ~100 meters
-   - Travel Time: 2-minute leisurely walk
-   - Note: Blue Flag certified section of Puri beach lies just south-east along the beachfront, offering clean sands, lifeguards, and serene dawn walks.
-2. **Swargadwar Beachfront & Market**:
-   - Distance: ~250 meters
-   - Travel Time: 3-minute walk
-   - Note: Immediate access to evening beach promenades, local Odia handicraft stalls, shell craft markets, and eateries.
-3. **Shree Jagannath Temple (Singhadwara / Lions' Gate)**:
-   - Distance: ~2.0 kilometers
-   - Travel Time: 8 minutes by auto-rickshaw or cab (20–25 minutes walking via Grand Road / Badadanda)
-   - Note: One of India's four sacred Char Dham pilgrimage temples, built in the 12th century by the Eastern Ganga dynasty.
-4. **Narendra Tank (Chandan Yatra Sacred Pond)**:
-   - Distance: ~2.8 kilometers
-   - Travel Time: 10 minutes
-5. **Puri Railway Station (Station Code: PURI)**:
-   - Distance: ~3.2 kilometers
-   - Travel Time: 10–12 minutes by car or auto-rickshaw
-6. **Gundicha Temple (Garden House of Lord Jagannath)**:
-   - Distance: ~4.4 kilometers
-   - Travel Time: 15 minutes along Badadanda (Grand Road)
-7. **Loknath Temple (Historic Shiva Shrine)**:
-   - Distance: ~3.1 kilometers
-   - Travel Time: 10 minutes
-8. **Raghurajpur Heritage Crafts Village**:
-   - Distance: ~14 kilometers
-   - Travel Time: 25 minutes by car
-   - Note: National heritage village famed for Pattachitra scroll painting, palm-leaf engraving (Tala Pattachitra), and Gotipua dance.
-9. **Pipili Appliqué Craft Town**:
-   - Distance: ~38 kilometers (en route to Bhubaneswar)
-   - Travel Time: 45 minutes by car
-10. **Konark Sun Temple (UNESCO World Heritage Site) & Chandrabhaga Beach**:
-    - Distance: ~36 kilometers via Puri–Konark Marine Drive (NH-316A)
-    - Travel Time: 45–55 minutes scenic coastal drive through Balukhand Wildlife Sanctuary casuarina forests
-11. **Chilika Lake (Satapada Irrawaddy Dolphin Point)**:
-    - Distance: ~48 kilometers
-    - Travel Time: 70–75 minutes by car
-12. **Biju Patnaik International Airport, Bhubaneswar (IATA: BBI)**:
-    - Distance: ~62 kilometers via Puri–Bhubaneswar Highway (NH-316)
-    - Travel Time: 80–95 minutes by private cab
+1. **01 · Arrival & Guest Assistance — 24/7 Front Desk & Early-Train Welcome**: Round-the-clock reception, complimentary luggage hold for early trains, smooth ID verification & direct check-in.
+2. **02 · Spiritual Guidance — Shree Jagannath Temple Darshan Guidance**: Daily ritual windows (Mangal Alati, Sakala Dhupa, Sandhya Darshan), Ananda Bazaar Mahaprasad etiquette, and 8-minute auto/cab arrangement to Singhadwara. *(Note: Shree Jagannath Temple operates independently.)*
+3. **03 · Airport & Railway Transfers — Puri Station & Bhubaneswar Airport Transfers**: Pre-arranged AC sedans/SUVs from Puri Railway Station (3.2 km, ~10 mins) and Biju Patnaik International Airport (62 km, ~90 mins).
+4. **04 · Local Experiences — Konark, Chilika & Raghurajpur Day Tours**: Private day cabs to Konark Sun Temple (36 km), Chilika Lake Satapada (48 km), and Raghurajpur Craft Village (14 km).
+5. **05 · Accessibility — Full Elevator Access & Senior-Citizen Comfort**: Modern lift serving all guest floors, near-lift rooms on request, 24/7 hot water & intercom.
+6. **06 · Modern Essentials — On-Site Parking & High-Speed Coastal Wi-Fi**: Dedicated off-street guest parking near Swargadwar, complimentary Wi-Fi, power backup, LED TVs.
+7. **07 · In-Room Comfort — In-Room Service, Housekeeping & Rooftop Terrace**: Daily fresh housekeeping, in-room tea/snacks & vegetarian room service, elevated rooftop terrace.
+8. **08 · Group Hospitality — Family Reunions & Rath Yatra Group Stays**: Adjacent floor room blocks, advance festival holds (Rath Yatra, Kartik Purnima), flexible child/extra-bed support.
 
 ================================================================================
-SECTION 6: CURATED 3-DAY PURI COASTAL & SPIRITUAL ITINERARY
+SECTION 5: VERIFIED PROXIMITY & TRAVEL TIMES FROM HOTEL
 ================================================================================
 
-### Day 1: Golden Beach Dawn & Shree Jagannath Sanctity
-- **05:20 AM**: Walk 2 minutes from Shakuntala Palace to Golden Beach to watch the Bay of Bengal sunrise and fishermen launching wooden catamarans.
-- **07:30 AM**: Return to your private balcony for morning tea and refreshed rest.
-- **09:30 AM**: Depart (8-minute ride) to Shree Jagannath Temple for morning darshan; our front desk advises on mobile/leather-free entry at Singhadwara.
-- **01:00 PM**: Experience sacred **Mahaprasad (Abadha)** served on earthen pots inside Ananda Bazaar within the temple complex, or dine at pure-vegetarian Odia kitchens nearby.
-- **04:30 PM**: Afternoon quiet rest in your air-conditioned suite, followed by sunset breeze from the hotel's rooftop terrace.
-- **07:00 PM**: Evening stroll along the Blue Flag Golden Beach promenade and Swargadwar craft stalls.
-
-### Day 2: Konark Marine Drive & Raghurajpur Master Artisans
-- **07:30 AM**: Depart via private car (arranged by our concierge) along the scenic Puri–Konark Marine Drive.
-- **08:30 AM**: Stop at Chandrabhaga Beach and visit the **Konark Sun Temple** before peak midday heat. Explore the 24 intricately carved stone chariot wheels and Surya iconography.
-- **12:30 PM**: Return via Pipli/coastal route toward **Raghurajpur Heritage Crafts Village** to watch Pattachitra artists grind natural stone pigments and paint on treated tussar silk and palm leaves.
-- **06:00 PM**: Evening Sandhya Darshan at Shree Jagannath Temple or quiet coastal dining along Gopal Ballabh Road.
-
-### Day 3: Chilika Lagoon Dolphins & Unhurried Departure
-- **07:30 AM**: Scenic drive to **Satapada at Chilika Lake** (Asia's largest brackish water lagoon) for a morning boat excursion spotting wild Irrawaddy dolphins and Rajhans Island sandbars.
-- **01:00 PM**: Return to Puri for final coastal shopping (Bomkai/Sambalpuri handlooms and Puri khaja sweets).
-- **Departure**: Easy 10-minute transfer to Puri Railway Station or 90-minute highway transfer to Bhubaneswar Airport (BBI).
+Measured from Shakuntala Palace (19.7960613° N, 85.8235287° E):
+- **Puri Sea Beach & Blue Flag Golden Beach**: 100 m · 2-min walk
+- **Swargadwar Beachfront & Market**: 250 m · 3-min walk
+- **Shree Jagannath Temple (Singhadwara)**: 2.0 km · 8-min drive
+- **Puri Railway Station (PURI)**: 3.2 km · 10-min drive
+- **Raghurajpur Heritage Craft Village**: 14 km · 25-min drive
+- **Konark Sun Temple (UNESCO Heritage Site)**: 36 km · 50-min Marine Drive
+- **Chilika Lake (Satapada Sanctuary)**: 48 km · 75-min drive
+- **Biju Patnaik Int'l Airport (BBI, Bhubaneswar)**: 62 km · 90-min drive
 
 ================================================================================
-SECTION 7: SEASONAL & FESTIVAL CALENDAR IN PURI
+SECTION 6: FREQUENTLY ASKED QUESTIONS (ANSWER ENGINE REFERENCE)
 ================================================================================
 
-- **Rath Yatra (June / July)**: The world-renowned Chariot Festival of Lord Jagannath along Grand Road (Badadanda). Early advance reservation (2–4 months prior) is strongly recommended.
-- **Snana Purnima (May / June)**: Sacred bathing ceremony preceding Rath Yatra.
-- **Kartik Purnima & Boita Bandana (October / November)**: Auspicious maritime heritage celebrations along Puri Beach at dawn, plus pleasant coastal winter weather.
-- **Konark Dance Festival & International Sand Art Festival (December 1–5)**: Classical Indian dance set against the illuminated Konark Sun Temple alongside world-class sand art at Chandrabhaga Beach.
-- **Best Weather Window**: October through March brings crisp mornings (16°C–26°C) and calm golden sunsets; April–June is warm and breezy (ideal for air-conditioned balcony retreats); July–September offers dramatic monsoon skies over the Bay of Bengal.
+Q1: Where is Shakuntala Palace located in Puri?
+A1: At Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar, Sea Beach Area, Puri, Odisha 752001 (19.7961° N, 85.8235° E).
+
+Q2: How far is Shakuntala Palace from Puri Sea Beach and Shree Jagannath Temple?
+A2: Puri Sea Beach / Golden Beach is 100 meters (~2-minute walk) away; Shree Jagannath Temple (Singhadwara) is 2.0 km (~8-minute drive) away.
+
+Q3: Does Shakuntala Palace have lift access, parking, AC balcony rooms, and Wi-Fi?
+A3: Yes. All rooms include AC, TV, attached Western bathrooms with hot water, and Wi-Fi; 5 of 6 room tiers include balconies, and the building offers passenger elevator access and on-site courtyard parking.
+
+Q4: What room types are available for 3, 4, or 5 family members?
+A4: Teak Ceiling Triple Family Room (370 sq.ft, 1 King + 1 Single bed, up to 4 guests, from ₹4,600) and Grand Four-Bed Palace Family Suite (460 sq.ft, 2 Double beds + sofa lounge, up to 5 guests, from ₹5,800).
+
+Q5: Can I book directly without OTA commissions?
+A5: Yes. Reserve directly via https://shakuntalapalacepuri.co.in, phone (+91 94390 01586), or WhatsApp (https://wa.me/919439001586) with zero intermediary fees.
 
 ================================================================================
-SECTION 8: ODIA CULINARY & MAHAPRASAD TRADITIONS
+SECTION 7: COMPLETE URL & SITEMAP DISCOVERY INDEX
 ================================================================================
 
-Puri holds one of India's most distinctive culinary cultures:
-- **Sattvik & Pure-Vegetarian Temple Traditions**: Inside Shree Jagannath Temple's Ananda Bazaar, 56 sacred delicacies (**Chhappan Bhog**) including Kanika (fragrant saffron rice), Dalma (lentils with vegetables and roasted cumin), Besara, and Khata are steamed in earthen pots over wood fires without onion or garlic.
-- **Regional Puri Sweets & Coastal Classics**: Chhena Poda (caramelized baked cottage cheese), Puri Khaja (crisp layered festive pastry), Rasabali, and Poda Pitha.
-- **Nearby Dining Convenience**: Being positioned directly on Gopal Ballabh Road in Swargadwar, guests enjoy walking access to established pure-vegetarian family restaurants, Bengali & Odia coastal kitchens, and traditional sweet houses, alongside light in-room service at the hotel.
-
-================================================================================
-SECTION 9: ARRIVAL, TRANSPORT & ACCESSIBILITY GUIDE
-================================================================================
-
-- **By Air**: Fly into **Biju Patnaik International Airport (BBI), Bhubaneswar** (62 km). Take NH-316 south directly into Puri; turn toward Sea Beach / Swargadwar onto Gopal Ballabh Road behind Puri Hotel. Travel time: ~90 minutes.
-- **By Rail**: Arrive at **Puri Railway Station (PURI)**, terminal for major trains including Vande Bharat Express (Howrah–Puri), Purushottam Express (New Delhi–Puri), Puri–Konark/Mumbai/Chennai expresses. Distance to hotel: 3.2 km (~10 mins).
-- **By Road**: Well connected via 4-lane NH-316 from Bhubaneswar/Cuttack and via NH-316A Marine Drive from Konark. On-site parking available at Shakuntala Palace.
-- **Senior Citizen & Family Accessibility**: Ground-level reception access combined with an elevator serving guest floors minimizes stair climbs after long temple walks.
-
-================================================================================
-SECTION 10: BOOKING, CHECK-IN & GUEST POLICIES
-================================================================================
-
-- **Direct Booking Advantage**: Booking directly via https://shakuntalapalacepuri.co.in, phone (+91 94390 01586), or WhatsApp (https://wa.me/919439001586) ensures transparent direct tariffs, personalized floor/balcony preferences, and zero third-party OTA commission markups.
-- **Check-In**: 12:00 PM IST. Government-issued photo ID (Aadhaar, Passport, Voter ID, or Driving License) is mandatory for all adult guests per Indian hospitality regulations.
-- **Check-Out**: 10:00 AM IST.
-- **Early Arrivals**: Complimentary luggage storage at reception if your train arrives before noon, with early room allocation whenever prior checkouts permit.
-
-================================================================================
-SECTION 11: COMPREHENSIVE 15-QUESTION TRAVELER FAQ (FOR AI SEARCH CITATION)
-================================================================================
-
-Q1: Where exactly is Shakuntala Palace located in Puri?
-A1: Shakuntala Palace is located at Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar, Sea Beach Area, Puri, Odisha 752001 (GPS: 19.79564° N, 85.82373° E).
-
-Q2: How far is Shakuntala Palace from Puri Sea Beach / Golden Beach?
-A2: It is approximately 100 meters—about a 2-minute walk—from Puri Sea Beach and the Blue Flag Golden Beach zone.
-
-Q3: How far is Shakuntala Palace from Shree Jagannath Temple?
-A3: Shree Jagannath Temple (Singhadwara) is approximately 2.0 kilometers away, roughly an 8-minute ride by auto-rickshaw or cab.
-
-Q4: Does Shakuntala Palace have sea-view or balcony rooms?
-A4: Most rooms and suites feature spacious private attached balconies with coastal breezes on Gopal Ballabh Road; direct oceanfront views vary by floor and room orientation, while Golden Beach itself is a 2-minute walk away.
-
-Q5: Is Shakuntala Palace suitable for senior citizens and families with children?
-A5: Yes. The hotel features an elevator/lift serving guest floors, spacious AC rooms (280 to 480 sq. ft.), attached Western bathrooms, and polite 24/7 staff assistance—making it very comfortable for elderly pilgrims and families.
-
-Q6: Does Shakuntala Palace offer parking?
-A6: Yes, dedicated on-site parking is available for guests arriving by private vehicle near Swargadwar.
-
-Q7: Is Wi-Fi available at the hotel?
-A7: Yes, complimentary high-speed Wi-Fi is available across guest rooms and common areas.
-
-Q8: What are the room categories at Shakuntala Palace Puri?
-A8: Three primary categories are offered: Coastal Verandah Room (280 sq. ft., from ₹3,400), Kalinga Heritage Deluxe (340 sq. ft., from ₹4,300), and The Shakuntala Palace Suite (480 sq. ft., from ₹5,800).
-
-Q9: What are the check-in and check-out times?
-A9: Check-in is at 12:00 PM IST and check-out is at 10:00 AM IST. Early luggage drop-off is complimentary.
-
-Q10: How can I contact Shakuntala Palace for direct room rates or group bookings?
-A10: Call +91 94390 01586 (or +91 87633 02862 / +91 92386 87026), message on WhatsApp via https://wa.me/919439001586, or email reservations@shakuntalapalacepuri.co.in.
-
-Q11: How far is Puri Railway Station from the hotel?
-A11: Puri Railway Station is about 3.2 km away (approximately 10 minutes by car or auto-rickshaw).
-
-Q12: How far is Bhubaneswar Airport (BBI) from Shakuntala Palace?
-A12: Biju Patnaik International Airport in Bhubaneswar is roughly 62 km away (about 90 minutes via NH-316). Private airport transfers can be arranged through the front desk.
-
-Q13: Can the hotel arrange day trips to Konark Sun Temple and Chilika Lake?
-A13: Yes. Our concierge arranges private vehicles for Konark Sun Temple (36 km / 50 mins), Raghurajpur Crafts Village (14 km / 25 mins), and Chilika Lake Satapada (48 km / 75 mins).
-
-Q14: Is vegetarian or sattvik food accessible nearby?
-A14: Yes. Swargadwar and Gopal Ballabh Road offer abundant pure-vegetarian Odia, sattvik, and coastal dining options within a 2–5 minute walk, in addition to in-room hospitality service.
-
-Q15: Where can I verify Shakuntala Palace on Google Maps?
-A15: On the official Google Maps / Google Business Profile listing: https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7
-
-================================================================================
-SECTION 12: TECHNICAL DISCOVERY & CRAWLER METADATA
-================================================================================
-
-- Primary Homepage: https://shakuntalapalacepuri.co.in
-- Rooms & Suites Page: https://shakuntalapalacepuri.co.in/rooms
-- Hotel Services Page: https://shakuntalapalacepuri.co.in/services
-- Contact & Directions Page: https://shakuntalapalacepuri.co.in/contact
-- Sitemap: https://shakuntalapalacepuri.co.in/sitemap.xml
+- Home: https://shakuntalapalacepuri.co.in/
+- About Us: https://shakuntalapalacepuri.co.in/about
+- Rooms & Suites: https://shakuntalapalacepuri.co.in/rooms
+- Hotel Services: https://shakuntalapalacepuri.co.in/services
+- Photo Gallery: https://shakuntalapalacepuri.co.in/gallery
+- Travel Journal: https://shakuntalapalacepuri.co.in/blog
+  - /blog/shree-jagannath-temple-darshan-guide-from-swargadwar
+  - /blog/puri-golden-beach-swargadwar-morning-guide
+  - /blog/3-day-puri-konark-chilika-raghurajpur-itinerary
+  - /blog/how-to-choose-best-family-hotel-near-puri-sea-beach
+  - /blog/odia-satvik-food-mahaprasad-dining-guide-puri
+  - /blog/reaching-shakuntala-palace-puri-railway-station-airport
+- Contact & Directions: https://shakuntalapalacepuri.co.in/contact
+- XML Sitemap: https://shakuntalapalacepuri.co.in/sitemap.xml
 - Robots Policy: https://shakuntalapalacepuri.co.in/robots.txt
-- Concise LLM Index: https://shakuntalapalacepuri.co.in/llms.txt
-- Detailed LLM Dossier: https://shakuntalapalacepuri.co.in/llms-full.txt
-- Bing / IndexNow Endpoint: https://shakuntalapalacepuri.co.in/api/indexnow
-- Structured Data: Schema.org Hotel, WebSite, BreadcrumbList & FAQPage JSON-LD embedded on homepage
+- Concise Summary: https://shakuntalapalacepuri.co.in/llms.txt
+- Bing IndexNow Endpoint: https://shakuntalapalacepuri.co.in/api/indexnow (POST-protected instant notification endpoint)

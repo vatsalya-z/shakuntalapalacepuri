@@ -25,11 +25,10 @@ export function ServicesHero() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bgRef.current,
-        { opacity: 0.45, scale: 1.06 },
+        { scale: 1.04 },
         {
-          opacity: 1,
           scale: 1,
-          duration: 1.4,
+          duration: 1.3,
           ease: "power2.out",
         }
       );
@@ -37,14 +36,12 @@ export function ServicesHero() {
       if (contentRef.current) {
         gsap.fromTo(
           contentRef.current.children,
-          { y: 18, opacity: 0 },
+          { y: 12 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.85,
-            stagger: 0.1,
+            duration: 0.65,
+            stagger: 0.08,
             ease: "power3.out",
-            delay: 0.12,
           }
         );
       }

@@ -1,4 +1,4 @@
-import { HOTEL_BRAND, SUITES, FAQS } from "@/lib/hotel-data";
+import { HOTEL_BRAND, SUITES } from "@/lib/hotel-data";
 import { SITE_URL, SEO_METADATA } from "@/lib/seo-config";
 
 export function HotelJsonLd() {
@@ -6,7 +6,7 @@ export function HotelJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Hotel",
+        "@type": ["Hotel", "LocalBusiness"],
         "@id": `${SITE_URL}/#hotel`,
         name: HOTEL_BRAND.name,
         alternateName: HOTEL_BRAND.fullName,
@@ -22,10 +22,10 @@ export function HotelJsonLd() {
         hasMap: HOTEL_BRAND.gmbUrl,
         sameAs: [HOTEL_BRAND.gmbUrl],
         image: [
-          `${SITE_URL}/images/hero-palace.png`,
-          `${SITE_URL}/images/suite-verandah.png`,
-          `${SITE_URL}/images/suite-heritage.png`,
-          `${SITE_URL}/images/suite-palace.png`,
+          `${SITE_URL}/images/hotel-facade-front-hd.jpg`,
+          `${SITE_URL}/images/services/hero-reception-hd.jpg`,
+          `${SITE_URL}/images/rooms/room-26.jpg`,
+          `${SITE_URL}/images/rooms/room-15.jpg`,
           `${SITE_URL}/images/puri-golden-beach.png`,
         ],
         address: {
@@ -41,24 +41,43 @@ export function HotelJsonLd() {
           latitude: HOTEL_BRAND.coordinates.lat,
           longitude: HOTEL_BRAND.coordinates.lng,
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.0",
-          bestRating: "5",
-          worstRating: "1",
-          reviewCount: "180",
-        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: HOTEL_BRAND.contact.primaryPhone,
+            contactType: "reservations",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Odia", "Bengali"],
+          },
+        ],
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "00:00",
+            closes: "23:59",
+          },
+        ],
         amenityFeature: [
           { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
-          { "@type": "LocationFeatureSpecification", name: "Private Balcony", value: true },
-          { "@type": "LocationFeatureSpecification", name: "Elevator / Lift", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Private Attached Balcony", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Elevator / Lift Access", value: true },
           { "@type": "LocationFeatureSpecification", name: "Free High-Speed Wi-Fi", value: true },
-          { "@type": "LocationFeatureSpecification", name: "On-Site Parking", value: true },
+          { "@type": "LocationFeatureSpecification", name: "On-Site Courtyard Guest Parking", value: true },
           { "@type": "LocationFeatureSpecification", name: "Rooftop Coastal Terrace", value: true },
-          { "@type": "LocationFeatureSpecification", name: "24-Hour Front Desk & Temple Concierge", value: true },
+          { "@type": "LocationFeatureSpecification", name: "24-Hour Front Desk & Temple Guidance", value: true },
         ],
         containsPlace: SUITES.map((suite) => ({
           "@type": "HotelRoom",
+          "@id": `${SITE_URL}/rooms#${suite.id}`,
           name: suite.name,
           description: suite.description,
           floorSize: {
@@ -87,30 +106,6 @@ export function HotelJsonLd() {
         publisher: {
           "@id": `${SITE_URL}/#hotel`,
         },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_URL,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: FAQS.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
       },
     ],
   };

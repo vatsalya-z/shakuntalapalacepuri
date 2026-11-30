@@ -78,10 +78,10 @@ export function ServiceCollection() {
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Section Header Matching Reference */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12"
         >
           <div className="space-y-2">
@@ -121,12 +121,12 @@ export function ServiceCollection() {
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.5,
-                  delay: (index % 4) * 0.06,
+                  duration: 0.45,
+                  delay: (index % 4) * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{ y: -4 }}

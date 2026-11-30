@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import { GALLERY_METADATA, SITE_URL } from "@/lib/seo-config";
+import { GALLERY_METADATA, SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 import { GALLERY_ITEMS, HOTEL_BRAND } from "@/lib/hotel-data";
 import { GMB_CATEGORY_PHOTOS } from "@/lib/gmb-gallery-manifest";
 import { GalleryClientView } from "@/components/gallery/GalleryClientView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: GALLERY_METADATA.title,
   description: GALLERY_METADATA.description,
+  path: "/gallery",
   keywords: GALLERY_METADATA.keywords,
-  alternates: {
-    canonical: "/gallery",
-  },
-  openGraph: {
-    title: `${GALLERY_METADATA.title} | ${HOTEL_BRAND.name}`,
-    description: GALLERY_METADATA.description,
-    url: `${SITE_URL}/gallery`,
-    images: [
-      {
-        url: "/images/hotel-hero-building-edited-hd.jpg",
-        width: 2560,
-        height: 1440,
-        alt: "Illuminated coastal architecture of Shakuntala Palace Puri",
-      },
-    ],
-  },
-};
+  image: "/images/hotel-hero-building-edited-hd.jpg",
+  imageAlt: "Illuminated coastal architecture of Shakuntala Palace Puri",
+  imageWidth: 2560,
+  imageHeight: 1440,
+});
 
 export default function GalleryPage() {
   const schemaHighlights = [
@@ -55,17 +44,35 @@ export default function GalleryPage() {
 
   const gallerySchema = {
     "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    "@id": `${SITE_URL}/gallery#imagegallery`,
-    name: `${HOTEL_BRAND.name} Photo Gallery`,
-    description: GALLERY_METADATA.description,
-    url: `${SITE_URL}/gallery`,
-    associatedMedia: schemaHighlights.map((item) => ({
-      "@type": "ImageObject",
-      contentUrl: `${SITE_URL}${item.src}`,
-      name: item.name,
-      description: item.description,
-    })),
+    "@graph": [
+      {
+        "@type": "ImageGallery",
+        "@id": `${SITE_URL}/gallery#imagegallery`,
+        name: `${HOTEL_BRAND.name} Photo Gallery`,
+        description: GALLERY_METADATA.description,
+        url: `${SITE_URL}/gallery`,
+        about: { "@id": `${SITE_URL}/#hotel` },
+        inLanguage: "en-IN",
+        associatedMedia: schemaHighlights.map((item) => ({
+          "@type": "ImageObject",
+          contentUrl: `${SITE_URL}${item.src}`,
+          name: item.name,
+          description: item.description,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Photo Gallery",
+            item: `${SITE_URL}/gallery`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

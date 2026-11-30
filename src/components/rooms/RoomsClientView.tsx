@@ -24,6 +24,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
   HOTEL_BRAND,
   ROOM_POLICIES,
+  ROOMS_FAQS,
   SUITES,
   type RoomFilterTag,
 } from "@/lib/hotel-data";
@@ -32,6 +33,7 @@ import { EditorialReveal } from "@/components/motion/EditorialReveal";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { useBooking } from "@/components/booking/BookingContext";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
+import { AnswerFirstFaq } from "@/components/seo/AnswerFirstFaq";
 import {
   RoomShowcaseCard,
   type RoomLightboxPhoto,
@@ -415,6 +417,16 @@ export function RoomsClientView() {
         </div>
       </section>
 
+      <AnswerFirstFaq
+        eyebrow="Room & Tariff Questions"
+        title="Frequently Asked Questions About Our Rooms"
+        subtitle="Clear answers on sea-view balconies, triple & four-bed family rooms, elevator access, and included in-room amenities."
+        faqs={ROOMS_FAQS}
+        background="sand"
+        relatedHref="/services"
+        relatedLabel="Explore Concierge & Transfers"
+      />
+
       <HotelCtaBanner
         eyebrow="Custom Family Arrangements?"
         title="Ask for adjacent balcony rooms or group tariffs in Puri."
@@ -506,9 +518,9 @@ export function RoomsClientView() {
               className="w-full max-w-5xl mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-alabaster"
             >
               <div>
-                <h4 className="font-serif text-lg font-medium text-alabaster">
+                <h3 className="font-serif text-lg font-medium text-alabaster">
                   {activeLightboxPhoto.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-ivory/75 max-w-xl">
                   {activeLightboxPhoto.caption}
                 </p>

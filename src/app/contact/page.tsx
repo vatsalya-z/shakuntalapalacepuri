@@ -11,35 +11,46 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
-import { CONTACT_METADATA, SITE_URL } from "@/lib/seo-config";
+import { CONTACT_METADATA, SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
 import { ContactFormCard } from "@/components/contact/ContactFormCard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: CONTACT_METADATA.title,
   description: CONTACT_METADATA.description,
+  path: "/contact",
   keywords: CONTACT_METADATA.keywords,
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-  },
-  openGraph: {
-    title: `${CONTACT_METADATA.title} | Shakuntala Palace Puri`,
-    description: CONTACT_METADATA.description,
-    url: `${SITE_URL}/contact`,
-  },
-};
+  image: "/images/hotel-facade-front-hd.jpg",
+  imageAlt: "Shakuntala Palace Puri front facade on Gopal Ballabh Road, Swargadwar",
+  imageWidth: 2560,
+  imageHeight: 1440,
+});
 
 export default function ContactPage() {
-  const breadcrumbJsonLd = {
+  const contactSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 2,
-        name: "Contact & Directions",
-        item: `${SITE_URL}/contact`,
+        "@type": "ContactPage",
+        "@id": `${SITE_URL}/contact#webpage`,
+        url: `${SITE_URL}/contact`,
+        name: CONTACT_METADATA.title,
+        description: CONTACT_METADATA.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#hotel` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Contact & Directions",
+            item: `${SITE_URL}/contact`,
+          },
+        ],
       },
     ],
   };
@@ -48,7 +59,7 @@ export default function ContactPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
 
       {/* Dark Hero */}

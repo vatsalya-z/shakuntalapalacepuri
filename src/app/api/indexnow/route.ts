@@ -8,16 +8,26 @@ import {
 } from "@/lib/indexnow";
 
 export async function GET() {
-  return NextResponse.json({
-    enabled: true,
-    service: "Bing / IndexNow Instant Indexing",
-    host: INDEXNOW_HOST,
-    endpoint: INDEXNOW_ENDPOINT,
-    keyLocation: INDEXNOW_KEY_LOCATION,
-    defaultUrls: getDefaultIndexNowUrls(),
-    usage:
-      "Send a POST request to /api/indexnow with optional JSON body { urls: string[] } to notify Bing, Yandex, and IndexNow partners.",
-  });
+  const defaultUrls = getDefaultIndexNowUrls();
+  return NextResponse.json(
+    {
+      enabled: true,
+      service: "Bing / IndexNow Instant Indexing",
+      host: INDEXNOW_HOST,
+      endpoint: INDEXNOW_ENDPOINT,
+      keyLocation: INDEXNOW_KEY_LOCATION,
+      defaultUrlCount: defaultUrls.length,
+      defaultUrls,
+      authProtected: Boolean(process.env.INDEXNOW_ADMIN_SECRET),
+      usage:
+        "Send a POST request to /api/indexnow with optional JSON body { urls: string[] } to notify Bing, Yandex, and IndexNow partners.",
+    },
+    {
+      headers: {
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    }
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -26,23 +36,30 @@ export async function POST(request: NextRequest) {
     const authHeader = request.headers.get("authorization");
     if (authHeader !== `Bearer ${adminSecret}`) {
       return NextResponse.json(
-        { error: "Unauthorized: invalid bearer token" },
+        { ok: false, error: "Unauthorized: invalid bearer token" },
         { status: 401 }
       );
     }
   }
 
-  let body: { urls?: string[] } = {};
+  let body: { urls?: unknown } = {};
   try {
     body = await request.json();
   } catch {
     body = {};
   }
 
+  const requestedUrls = Array.isArray(body.urls)
+    ? body.urls.filter((u): u is string => typeof u === "string")
+    : undefined;
+
   try {
-    const result = await submitUrlsToIndexNow(body.urls);
+    const result = await submitUrlsToIndexNow(requestedUrls);
     return NextResponse.json(result, {
       status: result.ok ? 200 : result.status || 502,
+      headers: {
+        "X-Robots-Tag": "noindex, nofollow",
+      },
     });
   } catch (error) {
     return NextResponse.json(

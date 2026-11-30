@@ -10,6 +10,11 @@ import {
   type ReactNode,
 } from "react";
 import { HOTEL_BRAND, SUITES, type SuiteCategory } from "@/lib/hotel-data";
+import {
+  trackBeginBooking,
+  trackGenerateLead,
+  trackViewRoom,
+} from "@/lib/analytics";
 
 interface BookingContextValue {
   checkIn: string;
@@ -117,13 +122,27 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     [selectedSuite.directRateFrom, nights, roomsCount]
   );
 
-  const openBooking = useCallback((suiteId?: string) => {
-    if (suiteId) {
-      setSelectedSuiteId(suiteId);
-    }
-    setIsConfirmed(false);
-    setIsSheetOpen(true);
-  }, []);
+  const openBooking = useCallback(
+    (suiteId?: string) => {
+      const target = suiteId
+        ? SUITES.find((s) => s.id === suiteId) ?? selectedSuite
+        : selectedSuite;
+      if (suiteId) {
+        setSelectedSuiteId(suiteId);
+      }
+      setIsConfirmed(false);
+      setIsSheetOpen(true);
+      trackViewRoom(target.id, target.name, target.directRateFrom);
+      trackBeginBooking(
+        target.id,
+        target.name,
+        target.directRateFrom * nights * roomsCount,
+        nights,
+        roomsCount
+      );
+    },
+    [selectedSuite, nights, roomsCount]
+  );
 
   const closeBooking = useCallback(() => {
     setIsSheetOpen(false);
@@ -131,7 +150,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const confirmRequest = useCallback(() => {
     setIsConfirmed(true);
-  }, []);
+    trackGenerateLead("booking_sheet", selectedSuite.name, estimatedTotal);
+  }, [selectedSuite.name, estimatedTotal]);
 
   const resetConfirmation = useCallback(() => {
     setIsConfirmed(false);
