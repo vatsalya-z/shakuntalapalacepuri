@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant_Garamond,
-  Manrope,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
 import {
@@ -20,27 +16,21 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { GlobalFloatingCta } from "@/components/layout/GlobalFloatingCta";
+import { DesktopFloatingBookingBar } from "@/components/booking/BookingWidget";
 import { BookingBottomSheet } from "@/components/booking/BookingBottomSheet";
 
-const cormorant = Cormorant_Garamond({
+const lora = Lora({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-lora",
   display: "swap",
 });
 
-const manrope = Manrope({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -129,7 +119,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${cormorant.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${lora.variable} ${plusJakarta.variable}`}
     >
       <head>
         <link
@@ -154,6 +144,7 @@ export default function RootLayout({
             <main id="main-content">{children}</main>
             <Footer />
             <MobileBottomNav />
+            <DesktopFloatingBookingBar />
             <GlobalFloatingCta />
             <BookingBottomSheet />
           </BookingProvider>

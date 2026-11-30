@@ -143,27 +143,43 @@ export function RoomsClientView() {
 
   return (
     <>
-      {/* 1. Compact Midnight Teal Hero */}
+      {/* 1. Compact Midnight Teal Hero: Clean 16:10 Mobile Room Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
       <section className="relative bg-ivory">
-        <div className="relative bg-midnight text-alabaster pt-24 sm:pt-32 pb-20 sm:pb-24 overflow-hidden">
+        <div className="relative bg-midnight text-alabaster flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-30 pointer-events-none"
+            className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
           >
             <Image
-              src="/images/rooms/room-14.jpg"
-              alt=""
+              src="/images/rooms/hero-rooms-luxury.jpg"
+              alt="Coastal Deluxe Suite with espresso tufted headboard and sea-view balcony at Shakuntala Palace Puri"
               fill
               priority
+              quality={95}
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-center"
+            />
+            {/* Mobile bottom lip blend smoothly anchoring image to midnight editorial stage */}
+            <div
+              aria-hidden="true"
+              className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
             />
           </div>
 
-          <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          {/* Targeted Desktop Left Scrim & Bottom Vignette: keeps headline legible while right suite & balcony stay bright and crisp */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/45 via-42% to-transparent pointer-events-none z-[1]"
+          />
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-midnight/25 pointer-events-none z-[1]"
+          />
+
+          <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-16 sm:pt-4 sm:pb-20 md:py-0">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-ivory/70 mb-4"
+              className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/85 mb-2.5 sm:mb-3"
             >
               <Link href="/" className="hover:text-brass transition-colors">
                 Home
@@ -172,23 +188,22 @@ export function RoomsClientView() {
               <span className="text-brass">Rooms</span>
             </nav>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <h1 className="font-serif text-[clamp(2.4rem,4.8vw,4rem)] font-medium leading-[1.05] text-alabaster">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+              <div className="max-w-lg">
+                <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] text-alabaster drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
                   <EditorialReveal immediate>
                     Rooms &amp; Suites
                   </EditorialReveal>
                 </h1>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-ivory/82 font-light max-w-xl">
-                  Well-appointed coastal rooms designed for comfort,
-                  convenience, and an unhurried stay near Golden Beach and Shree
-                  Jagannath Temple.
+                <p className="mt-2 sm:mt-2.5 text-sm sm:text-[15px] leading-relaxed text-ivory/90 font-normal max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+                  {SUITES.length} curated coastal room categories near Golden
+                  Beach and Shree Jagannath Temple.
                 </p>
               </div>
 
               <a
                 href="#compare-rooms"
-                className="native-tap self-start lg:self-end inline-flex items-center gap-2 rounded-lg bg-alabaster/10 hover:bg-alabaster/18 border border-alabaster/20 px-4 py-2.5 text-xs font-medium text-alabaster transition-colors shrink-0"
+                className="native-tap w-full sm:w-auto self-start lg:self-end inline-flex items-center justify-center gap-2 rounded-lg bg-midnight/65 backdrop-blur-md hover:bg-midnight/85 border border-alabaster/30 px-4 py-3 sm:py-2.5 text-xs font-medium text-alabaster transition-colors shrink-0 shadow-md"
               >
                 <BedDouble className="h-4 w-4 text-brass" />
                 <span>Compare All {SUITES.length} Rooms</span>
@@ -198,8 +213,8 @@ export function RoomsClientView() {
           </div>
         </div>
 
-        {/* 2. Anchored Horizontal / Stacked Booking Bar */}
-        <div className="relative z-20 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 -mt-12 md:-mt-10 pb-4">
+        {/* 2. Anchored Stacked Booking Bar (Mobile & Tablet; desktop uses fixed bottom bar) */}
+        <div className="lg:hidden relative z-20 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 -mt-10 pb-4">
           <BookingWidget />
         </div>
       </section>
@@ -335,7 +350,85 @@ export function RoomsClientView() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl bg-alabaster border border-obsidian/10 shadow-sm">
+          {/* Mobile Stacked Comparison Cards (< md): Every spec & tariff visible without horizontal cutoff */}
+          <div className="md:hidden space-y-3.5">
+            {SUITES.map((s) => (
+              <div
+                key={s.id}
+                className="rounded-xl bg-alabaster border border-obsidian/10 p-4 shadow-sm space-y-3"
+              >
+                <div className="flex items-start justify-between gap-3 border-b border-obsidian/8 pb-3">
+                  <div className="min-w-0">
+                    <span className="inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta font-semibold">
+                      {s.badge}
+                    </span>
+                    <a
+                      href={`#${s.id}`}
+                      className="block font-serif text-xl font-medium text-obsidian leading-snug mt-0.5 hover:text-deep-sea"
+                    >
+                      {s.name}
+                    </a>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-driftwood">
+                      Direct From
+                    </span>
+                    <span className="font-mono text-base font-semibold text-deep-sea">
+                      ₹{s.directRateFrom.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="rounded-lg bg-ivory/75 px-3 py-2 border border-obsidian/8">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-driftwood">
+                      Area
+                    </span>
+                    <span className="font-mono font-medium text-obsidian mt-0.5 block">
+                      {s.sizeSqFt} sq.ft
+                    </span>
+                  </div>
+                  <div className="rounded-lg bg-ivory/75 px-3 py-2 border border-obsidian/8">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-driftwood">
+                      Capacity
+                    </span>
+                    <span className="font-mono font-medium text-obsidian mt-0.5 block">
+                      Max {s.maxOccupancy} Guests
+                    </span>
+                  </div>
+                  <div className="col-span-2 rounded-lg bg-ivory/75 px-3 py-2 border border-obsidian/8">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-driftwood">
+                      Bedding Setup
+                    </span>
+                    <span className="font-medium text-umber mt-0.5 block">
+                      {s.bedConfig}
+                    </span>
+                  </div>
+                  <div className="col-span-2 rounded-lg bg-ivory/75 px-3 py-2 border border-obsidian/8">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-driftwood">
+                      Balcony / View
+                    </span>
+                    <span className="font-medium text-umber mt-0.5 block">
+                      {s.balconyNote}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openBooking(s.id)}
+                  className="native-tap w-full inline-flex items-center justify-center gap-2 rounded-lg bg-deep-sea hover:bg-midnight px-4 py-2.5 text-xs font-semibold text-alabaster transition-colors"
+                >
+                  <span>Book {s.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-brass shrink-0" />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop & Tablet Comparison Table (md+) */}
+          <div className="hidden md:block overflow-x-auto rounded-xl bg-alabaster border border-obsidian/10 shadow-sm">
             <table className="w-full min-w-[740px] text-left text-sm">
               <thead className="border-b border-obsidian/10 bg-ivory font-mono text-[11px] uppercase tracking-[0.16em] text-driftwood">
                 <tr>

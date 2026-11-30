@@ -115,10 +115,10 @@ export function HomeGalleryPreview() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/15 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300"
                 />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-alabaster opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-xs font-medium truncate pr-2">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1.5 text-alabaster opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="text-[11px] sm:text-xs font-medium truncate">
                     {item.title}
                   </span>
                   <Expand className="h-3.5 w-3.5 text-brass shrink-0" />

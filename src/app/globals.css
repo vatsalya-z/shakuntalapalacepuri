@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-ivory: #f7f3ea;
   --color-sand: #e9dfcf;
@@ -35,6 +35,8 @@
     background-color: #f7f3ea;
     color: #242522;
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     overscroll-behavior-y: contain;
     -webkit-tap-highlight-color: transparent;
   }
@@ -50,6 +52,13 @@
   input,
   select {
     touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  /* Material 3 legibility floor: prevent ultra-thin 300 body weights from washing out on mobile/LCD screens */
+  p.font-light {
+    font-weight: 400;
   }
 }
 

@@ -10,7 +10,7 @@ export function Footer() {
   const { openBooking } = useBooking();
 
   return (
-    <footer className="bg-midnight text-alabaster border-t border-alabaster/10 pb-24 md:pb-12 pt-14 sm:pt-16">
+    <footer className="bg-midnight text-alabaster border-t border-alabaster/10 pb-24 md:pb-12 lg:pb-28 pt-14 sm:pt-16">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Structured Grid matching Image 3 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-alabaster/12">
@@ -114,7 +114,7 @@ export function Footer() {
         </div>
 
         {/* Legal & Map Utility Row */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 text-[11px] text-ivory/55 font-mono">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 pr-14 sm:pr-0 md:pr-20 text-[11px] text-ivory/55 font-mono">
           <p>
             © {new Date().getFullYear()} {HOTEL_BRAND.fullName} (
             {HOTEL_BRAND.host}). All rights reserved.

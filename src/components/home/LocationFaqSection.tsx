@@ -84,16 +84,18 @@ export function LocationFaqSection() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               {HOTEL_BRAND.distances.slice(0, 4).map((d) => (
                 <div
                   key={d.label}
-                  className="rounded-lg bg-ivory p-3 border border-obsidian/10"
+                  className="rounded-lg bg-ivory px-3.5 py-2.5 sm:p-3 border border-obsidian/10 flex sm:block items-center justify-between gap-3"
                 >
-                  <p className="font-mono text-terracotta font-semibold">
+                  <p className="text-obsidian font-medium sm:font-normal leading-snug">
+                    {d.label}
+                  </p>
+                  <p className="font-mono text-[11px] sm:text-xs text-terracotta font-semibold shrink-0 sm:mt-0.5 sm:order-first">
                     {d.distance} · {d.time}
                   </p>
-                  <p className="text-obsidian mt-0.5 line-clamp-1">{d.label}</p>
                 </div>
               ))}
             </div>
@@ -183,13 +185,16 @@ export function LocationFaqSection() {
             </div>
 
             <div className="rounded-xl bg-sand/70 p-4 border border-obsidian/10 flex flex-wrap items-center justify-between gap-3 text-xs text-umber">
-              <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-terracotta shrink-0" />
+              <div className="flex items-start sm:items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-terracotta shrink-0 mt-0.5 sm:mt-0" />
                 <span>
                   Group bookings or Rath Yatra dates? Call{" "}
-                  <strong className="font-semibold text-obsidian">
+                  <a
+                    href={HOTEL_BRAND.contact.primaryPhoneHref}
+                    className="font-semibold text-obsidian whitespace-nowrap hover:text-terracotta"
+                  >
                     {HOTEL_BRAND.contact.primaryPhone}
-                  </strong>
+                  </a>
                 </span>
               </div>
               <Link

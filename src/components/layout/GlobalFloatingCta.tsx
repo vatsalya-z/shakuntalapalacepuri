@@ -64,16 +64,16 @@ export function GlobalFloatingCta() {
         </a>
       </div>
 
-      {/* Mobile Circular Floating Action Buttons (Icon Only, No Text, Positioned above Bottom Nav) */}
+      {/* Mobile Circular Floating Action Buttons (Compact Icon Only, Positioned cleanly above Bottom Nav) */}
       <div
         aria-label="Mobile contact actions"
-        className="md:hidden fixed bottom-[84px] right-4 z-[60] flex flex-col items-center gap-2.5"
+        className="md:hidden fixed bottom-[82px] right-2.5 z-[60] flex flex-col items-center gap-2"
       >
         <a
           href={HOTEL_BRAND.contact.primaryPhoneHref}
           aria-label={`Call ${HOTEL_BRAND.contact.primaryPhone}`}
           title={`Call ${HOTEL_BRAND.contact.primaryPhone}`}
-          className="native-tap h-11 w-11 rounded-full bg-alabaster/95 backdrop-blur-md text-[#7c5124] shadow-lg border border-obsidian/10 flex items-center justify-center active:scale-95 transition-transform"
+          className="native-tap h-10 w-10 rounded-full bg-alabaster/95 backdrop-blur-md text-[#7c5124] shadow-md border border-obsidian/12 flex items-center justify-center active:scale-95 transition-transform"
         >
           <PhoneCall className="h-4 w-4" />
         </a>
@@ -84,9 +84,9 @@ export function GlobalFloatingCta() {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           title="WhatsApp"
-          className="native-tap relative h-13 w-13 rounded-full bg-[#1E7E4C] text-white shadow-[0_12px_28px_-4px_rgba(30,126,76,0.6)] flex items-center justify-center active:scale-95 transition-transform"
+          className="native-tap relative h-11 w-11 rounded-full bg-[#1E7E4C] text-white shadow-[0_8px_20px_-4px_rgba(30,126,76,0.55)] flex items-center justify-center active:scale-95 transition-transform"
         >
-          <WhatsAppIcon className="h-6.5 w-6.5" />
+          <WhatsAppIcon className="h-5.5 w-5.5" />
         </a>
       </div>
     </>

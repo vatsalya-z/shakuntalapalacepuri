@@ -63,9 +63,9 @@ export default function ContactPage() {
       />
 
       {/* Dark Hero */}
-      <section className="bg-deep-sea text-alabaster pt-28 sm:pt-36 pb-14 sm:pb-18">
+      <section className="bg-deep-sea text-alabaster pt-24 sm:pt-30 pb-12 sm:pb-14">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-ivory/70 mb-5">
+          <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/80 mb-3">
             <Link href="/" className="hover:text-brass transition-colors">
               Home
             </Link>
@@ -73,17 +73,17 @@ export default function ContactPage() {
             <span className="text-brass">Contact &amp; Directions</span>
           </div>
 
-          <div className="max-w-3xl">
-            <h1 className="font-serif text-[clamp(2.4rem,5.4vw,4.5rem)] font-normal leading-[1.02] text-alabaster">
+          <div className="max-w-lg">
+            <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] text-alabaster">
               <EditorialReveal immediate>Reach Our Desk on</EditorialReveal>
               <EditorialReveal immediate delay={0.1}>
-                <span className="italic font-light text-sand">
+                <span className="italic font-normal text-sand">
                   Gopal Ballabh Road
                 </span>
               </EditorialReveal>
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-ivory/82 font-light max-w-2xl">
-              Direct phone, WhatsApp concierge, and GPS-verified directions to{" "}
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-ivory/90 font-normal max-w-md">
+              Direct phone, WhatsApp concierge, and GPS directions to{" "}
               {HOTEL_BRAND.fullName} in Swargadwar, Puri.
             </p>
           </div>
@@ -130,9 +130,9 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <p className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-terracotta shrink-0" />
-                  <span>
+                <p className="flex items-start gap-3">
+                  <Mail className="h-4 w-4 text-terracotta shrink-0 mt-1" />
+                  <span className="min-w-0 break-all">
                     <a
                       href={`mailto:${HOTEL_BRAND.contact.email}`}
                       className="text-obsidian font-medium hover:text-terracotta"

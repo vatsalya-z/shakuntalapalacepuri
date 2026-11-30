@@ -46,16 +46,18 @@ export function ServicesHero() {
         );
       }
 
-      gsap.to(bgRef.current, {
-        yPercent: 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+      if (window.innerWidth >= 768) {
+        gsap.to(bgRef.current, {
+          yPercent: 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
     }, heroRef);
 
     return () => ctx.revert();
@@ -73,23 +75,13 @@ export function ServicesHero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[68svh] sm:min-h-[74svh] md:min-h-[80svh] lg:min-h-[82svh] w-full overflow-hidden flex items-center bg-midnight text-alabaster"
+      className="relative w-full overflow-hidden flex flex-col md:flex-row md:items-center md:min-h-[80svh] lg:min-h-[82svh] bg-midnight text-alabaster"
     >
-      {/* Background Reception Image with Slow Cinematic Zoom & Scroll Parallax */}
-      <div ref={bgRef} className="absolute inset-0 will-change-transform">
-        {/* Mobile ambient background fill so 16:9 object-contain has zero harsh bars */}
-        <div className="absolute inset-0 md:hidden overflow-hidden pointer-events-none">
-          <Image
-            src="/images/services/hero-reception-hd.jpg"
-            alt=""
-            fill
-            quality={80}
-            sizes="100vw"
-            className="object-cover object-center blur-2xl scale-125 opacity-45 brightness-75"
-            priority
-          />
-        </div>
-
+      {/* Background Reception Image: Clean 16:10 Mobile Reception Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
+      <div
+        ref={bgRef}
+        className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 will-change-transform overflow-hidden"
+      >
         <div className="relative w-full h-full animate-cinematic-zoom">
           <Image
             src="/images/services/hero-reception-hd.jpg"
@@ -98,42 +90,47 @@ export function ServicesHero() {
             priority
             quality={98}
             sizes="100vw"
-            className="object-contain md:object-cover object-center md:object-[55%_center]"
+            className="object-cover object-center md:object-[55%_center]"
           />
         </div>
+
+        {/* Mobile bottom lip blend smoothly anchoring image to midnight editorial stage */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
+        />
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-28 pb-16 sm:pt-36 sm:pb-22">
-        <div ref={contentRef} className="max-w-xl space-y-5">
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-12 sm:pt-4 sm:pb-16 md:pt-32 md:pb-20">
+        <div ref={contentRef} className="max-w-lg space-y-3 sm:space-y-4">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-alabaster drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+            className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-alabaster drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
           >
             <Link href="/" className="hover:text-brass transition-colors">
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-brass font-semibold">Services</span>
+            <span className="text-brass">Services</span>
           </nav>
 
           {/* Editorial Serif Headline */}
-          <h1 className="font-serif text-[clamp(2.35rem,5vw,4.2rem)] font-medium leading-[1.04] tracking-[-0.015em] text-alabaster drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
+          <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.015em] text-alabaster drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
             Thoughtful Services,
             <br />
-            <span className="italic font-light text-sand">Seamless Stays</span>
+            <span className="italic font-normal text-sand">Seamless Stays</span>
           </h1>
 
           {/* Supporting Text */}
-          <p className="max-w-lg text-sm sm:text-base leading-relaxed text-ivory/90 font-light drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
-            From warm welcomes and temple guidance to convenient travel
-            assistance, experience thoughtful hospitality throughout your stay in
-            Puri.
+          <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-ivory/95 font-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+            24/7 front desk support, Shree Jagannath darshan guidance, and
+            convenient station or airport transfers.
           </p>
 
           {/* Primary Pill CTAs Matching Reference */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1 sm:pt-2">
             <a
               href={conciergeWaUrl}
               target="_blank"

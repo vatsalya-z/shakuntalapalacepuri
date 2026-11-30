@@ -28,24 +28,25 @@ export function BlogClientView() {
 
   return (
     <>
-      {/* Editorial Dark Hero */}
-      <section className="relative bg-deep-sea text-alabaster pt-28 sm:pt-36 pb-14 sm:pb-20 overflow-hidden">
+      {/* Editorial Coastal Dawn Hero: Clean 16:10 Mobile Top Showcase (< md), Full Bleed Gradient-Free Desktop (md+) */}
+      <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] bg-midnight text-alabaster md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-20 pointer-events-none"
+          className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
         >
           <Image
-            src="/images/puri-golden-beach.png"
-            alt=""
+            src="/images/blog/hero-blog-puri-dawn.jpg"
+            alt="Puri Golden Beach dawn shoreline with traditional boat and Shree Jagannath coastal temple spires"
             fill
             priority
+            unoptimized
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-center"
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-ivory/70 mb-5">
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-5 pb-12 sm:pt-6 sm:pb-14 md:py-0">
+          <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] mb-2.5 sm:mb-3">
             <Link href="/" className="hover:text-brass transition-colors">
               Home
             </Link>
@@ -53,25 +54,23 @@ export function BlogClientView() {
             <span className="text-brass">Puri Travel Journal</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-[clamp(2.4rem,5.4vw,4.5rem)] font-normal leading-[1.03] text-alabaster">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+            <div className="max-w-lg">
+              <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] text-alabaster drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
                 <EditorialReveal immediate>The Puri Journal ·</EditorialReveal>
                 <EditorialReveal immediate delay={0.1}>
-                  <span className="italic font-light text-sand">
-                    Darshan, Tides &amp; Coastal Guides
+                  <span className="italic font-normal text-sand">
+                    Darshan &amp; Coastal Guides
                   </span>
                 </EditorialReveal>
               </h1>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-ivory/82 font-light max-w-2xl">
-                Local knowledge curated by our reception desk on Gopal Ballabh
-                Road—quiet temple darshan windows, Blue Flag beach mornings,
-                Konark &amp; Chilika itineraries, and family stay planning in
-                Puri.
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] leading-relaxed text-ivory/95 font-normal max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                Local guides from our reception desk—darshan windows, Golden
+                Beach mornings, and Odisha coastal trips.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full bg-alabaster/10 border border-alabaster/15 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.16em] text-sand self-start lg:self-end">
+            <div className="inline-flex items-center gap-2 rounded-full bg-midnight/70 backdrop-blur-md border border-alabaster/25 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.16em] text-sand self-start lg:self-end shrink-0 shadow-md">
               <BookOpen className="h-3.5 w-3.5 text-brass" />
               {BLOG_POSTS.length} Curated Travel Guides
             </div>

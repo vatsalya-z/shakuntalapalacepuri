@@ -269,37 +269,43 @@ export function GalleryClientView() {
 
   return (
     <>
-      {/* 1. Cinematic Luxury Hero (Illuminated Shakuntala Palace Architecture) */}
-      <section className="relative min-h-[68svh] sm:min-h-[74svh] md:min-h-[78svh] w-full flex items-end bg-midnight text-alabaster pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden">
+      {/* 1. Cinematic Luxury Hero: Clean 16:10 Mobile Architecture Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
+      <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[78svh] bg-midnight text-alabaster md:pt-36 md:pb-16 overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
         >
           <div className="relative w-full h-full animate-cinematic-zoom">
             <Image
-              src="/images/hotel-hero-building-edited-hd.jpg"
-              alt="Evening illuminated architecture and balconies of Shakuntala Palace Puri"
+              src="/images/gallery/hero-gallery-luxury.jpg"
+              alt="Twilight architectural view of Shakuntala Palace Puri with illuminated balconies and blue-glass atrium"
               fill
               priority
               quality={95}
               sizes="100vw"
-              className="object-cover object-[66%_center] sm:object-[62%_center] md:object-[58%_center] lg:object-center brightness-[0.95]"
+              className="object-cover object-center"
             />
           </div>
+
+          {/* Mobile bottom lip blend smoothly anchoring photo to midnight editorial stage */}
+          <div
+            aria-hidden="true"
+            className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
+          />
         </div>
 
-        {/* Left Deep Ocean Teal Gradient Scrim & Bottom Vignette */}
+        {/* Desktop Left Deep Ocean Teal Gradient Scrim & Subtle Bottom Vignette (keeps right building architecture bright & clear) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-midnight/95 via-midnight/75 via-45% md:via-50% to-midnight/20 pointer-events-none z-[1]"
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/35 via-38% to-transparent pointer-events-none z-[1]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-midnight/45 pointer-events-none z-[1]"
+          className="hidden md:block absolute inset-0 bg-gradient-to-t from-midnight/65 via-transparent to-midnight/25 pointer-events-none z-[1]"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-ivory/75 mb-4">
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-10 sm:pt-4 sm:pb-12 md:py-0">
+          <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/85 mb-2.5 sm:mb-3">
             <Link href="/" className="hover:text-brass transition-colors">
               Home
             </Link>
@@ -307,20 +313,19 @@ export function GalleryClientView() {
             <span className="text-brass">Photo Gallery</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7">
-            <div className="max-w-3xl">
-              <h1 className="font-serif text-[clamp(2.25rem,5.2vw,4.4rem)] font-normal leading-[1.03] text-alabaster drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+            <div className="max-w-lg">
+              <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] text-alabaster drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 <EditorialReveal immediate>The Visual Archive ·</EditorialReveal>
                 <EditorialReveal immediate delay={0.1}>
-                  <span className="italic font-light text-sand">
+                  <span className="italic font-normal text-sand">
                     Shakuntala Palace
                   </span>
                 </EditorialReveal>
               </h1>
-              <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-ivory/88 font-light max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
-                Every photograph captured from our verified Google Business
-                Profile—curated across {totalDownloadedGmb} authentic room,
-                balcony, exterior, dining, and Puri coastal scenes.
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] leading-relaxed text-ivory/92 font-normal max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+                {totalDownloadedGmb} verified Google Business photographs across
+                rooms, sea-view balconies, exteriors, and Puri coastal scenes.
               </p>
             </div>
 
@@ -618,11 +623,11 @@ export function GalleryClientView() {
 
                   {/* Top Row Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-obsidian/75 backdrop-blur-md px-2.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.14em] text-alabaster">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-obsidian/75 backdrop-blur-md px-2.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.14em] text-alabaster max-w-[calc(100%-2.75rem)] truncate">
                       {item.verifiedGmb && (
-                        <ShieldCheck className="h-3 w-3 text-brass" />
+                        <ShieldCheck className="h-3 w-3 text-brass shrink-0" />
                       )}
-                      {item.tag}
+                      <span className="truncate">{item.tag}</span>
                     </span>
 
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-alabaster/90 text-obsidian shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">

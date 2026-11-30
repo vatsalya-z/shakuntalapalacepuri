@@ -137,16 +137,20 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-midnight border-t border-alabaster/10 px-5 py-5 space-y-4">
           <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2">
-            {NAV_LINKS.map((item) => {
+            {NAV_LINKS.map((item, idx) => {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const isOddLastItem =
+                NAV_LINKS.length % 2 === 1 && idx === NAV_LINKS.length - 1;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={`rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    isOddLastItem ? "col-span-2 text-center" : ""
+                  } ${
                     isActive
                       ? "bg-brass text-midnight font-semibold"
                       : "bg-deep-sea/70 text-ivory/90 hover:bg-deep-sea"

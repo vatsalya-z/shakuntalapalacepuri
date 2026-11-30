@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const { openBooking, isSheetOpen } = useBooking();
 
-  const currentTab: TabId = isSheetOpen
+  const currentTab: TabId | null = isSheetOpen
     ? "reserve"
     : pathname.startsWith("/rooms")
     ? "rooms"
@@ -26,7 +26,9 @@ export function MobileBottomNav() {
     ? "gallery"
     : pathname.startsWith("/services")
     ? "services"
-    : "home";
+    : pathname === "/"
+    ? "home"
+    : null;
 
   return (
     <nav

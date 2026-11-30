@@ -94,11 +94,11 @@ export function DistanceLocationGuide() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 font-mono text-[11px]">
+                  <div className="flex flex-col items-end sm:flex-row sm:items-center sm:gap-3 shrink-0 font-mono text-[11px]">
                     <span className="text-terracotta font-medium">
                       {item.distance}
                     </span>
-                    <span className="text-driftwood hidden sm:inline">
+                    <span className="text-[10px] sm:text-[11px] text-driftwood">
                       ≈ {item.time}
                     </span>
                   </div>

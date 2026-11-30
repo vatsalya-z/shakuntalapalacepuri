@@ -99,13 +99,13 @@ export function PuriStorySection() {
               {HOTEL_BRAND.distances.slice(0, 4).map((d) => (
                 <div
                   key={d.label}
-                  className="flex items-center justify-between gap-4 rounded-lg bg-alabaster px-4 py-2.5 border border-obsidian/10 text-xs sm:text-sm"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 rounded-lg bg-alabaster px-4 py-2.5 border border-obsidian/10 text-xs sm:text-sm"
                 >
                   <span className="inline-flex items-center gap-2 font-medium text-obsidian">
                     <MapPin className="h-3.5 w-3.5 text-brass shrink-0" />
                     {d.label}
                   </span>
-                  <span className="font-mono text-xs text-deep-sea font-semibold shrink-0">
+                  <span className="font-mono text-xs text-deep-sea font-semibold sm:shrink-0 pl-5 sm:pl-0">
                     {d.distance} · {d.time}
                   </span>
                 </div>
