@@ -134,9 +134,6 @@ export function Footer() {
             <a href="/sitemap.xml" className="hover:text-brass">
               Sitemap
             </a>
-            <a href="/llms.txt" className="hover:text-brass">
-              llms.txt
-            </a>
           </div>
         </div>
       </div>
