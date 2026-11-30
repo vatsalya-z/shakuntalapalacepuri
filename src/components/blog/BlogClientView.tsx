@@ -1,0 +1,258 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, BookOpen, Clock, Sparkles } from "lucide-react";
+import {
+  BLOG_CATEGORIES,
+  BLOG_POSTS,
+  type BlogCategory,
+} from "@/lib/blog-data";
+import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
+
+type FilterValue = "All Stories" | BlogCategory;
+
+export function BlogClientView() {
+  const [activeCategory, setActiveCategory] =
+    useState<FilterValue>("All Stories");
+
+  const leadPost = BLOG_POSTS.find((p) => p.featured) ?? BLOG_POSTS[0];
+
+  const filteredPosts = useMemo(() => {
+    if (activeCategory === "All Stories") return BLOG_POSTS;
+    return BLOG_POSTS.filter((post) => post.category === activeCategory);
+  }, [activeCategory]);
+
+  return (
+    <>
+      {/* Editorial Dark Hero */}
+      <section className="relative bg-deep-sea text-alabaster pt-28 sm:pt-36 pb-14 sm:pb-20 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-20 pointer-events-none"
+        >
+          <Image
+            src="/images/puri-golden-beach.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-ivory/70 mb-5">
+            <Link href="/" className="hover:text-brass transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-brass">Puri Travel Journal</span>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <h1 className="font-serif text-[clamp(2.4rem,5.4vw,4.5rem)] font-normal leading-[1.03] text-alabaster">
+                <EditorialReveal immediate>The Puri Journal ·</EditorialReveal>
+                <EditorialReveal immediate delay={0.1}>
+                  <span className="italic font-light text-sand">
+                    Darshan, Tides &amp; Coastal Guides
+                  </span>
+                </EditorialReveal>
+              </h1>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-ivory/82 font-light max-w-2xl">
+                Local knowledge curated by our reception desk on Gopal Ballabh
+                Road—quiet temple darshan windows, Blue Flag beach mornings,
+                Konark &amp; Chilika itineraries, and family stay planning in
+                Puri.
+              </p>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full bg-alabaster/10 border border-alabaster/15 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.16em] text-sand self-start lg:self-end">
+              <BookOpen className="h-3.5 w-3.5 text-brass" />
+              {BLOG_POSTS.length} Curated Travel Guides
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Lead Story + Filterable Article Grid */}
+      <section className="bg-ivory coastal-grain py-14 sm:py-22">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-14">
+          {/* Featured Lead Story Card */}
+          <article className="group rounded-[2rem] bg-alabaster overflow-hidden hairline-border shadow-[0_24px_60px_-24px_rgba(27,23,20,0.2)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <Link
+              href={`/blog/${leadPost.slug}`}
+              className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[280px] overflow-hidden block"
+            >
+              <Image
+                src={leadPost.coverImage}
+                alt={leadPost.coverAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-brass px-3.5 py-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-obsidian shadow">
+                <Sparkles className="h-3 w-3" />
+                Featured Guide
+              </span>
+            </Link>
+
+            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
+              <div>
+                <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-terracotta">
+                  <span>{leadPost.category}</span>
+                  <span className="text-obsidian/25">·</span>
+                  <span className="inline-flex items-center gap-1 text-driftwood">
+                    <Clock className="h-3.5 w-3.5 text-brass" />
+                    {leadPost.readTime}
+                  </span>
+                </div>
+
+                <Link href={`/blog/${leadPost.slug}`}>
+                  <h2 className="font-serif text-2xl sm:text-4xl font-normal text-obsidian leading-[1.12] mt-3 group-hover:text-deep-sea transition-colors">
+                    {leadPost.title}
+                  </h2>
+                </Link>
+
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-umber font-light">
+                  {leadPost.excerpt}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-4">
+                <span className="text-xs font-mono text-driftwood">
+                  By {leadPost.author}
+                </span>
+                <Link
+                  href={`/blog/${leadPost.slug}`}
+                  className="native-tap inline-flex items-center gap-2 rounded-full bg-deep-sea hover:bg-lagoon px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-alabaster transition-colors"
+                >
+                  Read Full Guide
+                  <ArrowUpRight className="h-4 w-4 text-brass" />
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Category Filter Pills */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-obsidian/10">
+            <div
+              role="tablist"
+              aria-label="Filter Puri journal stories by topic"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"
+            >
+              {BLOG_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`native-tap relative shrink-0 rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+                      isActive
+                        ? "text-alabaster"
+                        : "bg-sand/80 text-umber hover:text-obsidian hairline-border"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="blogCategoryPill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-full bg-deep-sea"
+                      />
+                    )}
+                    <span className="relative z-10">{category}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-driftwood shrink-0">
+              {filteredPosts.length}{" "}
+              {filteredPosts.length === 1 ? "article" : "articles"}
+            </span>
+          </div>
+
+          {/* Editorial 3-Column Magazine Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredPosts.map((post) => (
+              <article
+                key={post.slug}
+                className="group rounded-3xl bg-alabaster overflow-hidden hairline-border shadow-[0_16px_44px_-18px_rgba(27,23,20,0.16)] hover:shadow-[0_24px_56px_-18px_rgba(27,23,20,0.24)] transition-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden"
+                  >
+                    <Image
+                      src={post.coverImage}
+                      alt={post.coverAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute top-3.5 left-3.5 rounded-full bg-obsidian/80 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-sand">
+                      {post.category}
+                    </span>
+                  </Link>
+
+                  <div className="p-6">
+                    <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-driftwood">
+                      <span>{post.publishedAt}</span>
+                      <span>·</span>
+                      <span>{post.readTime}</span>
+                    </div>
+
+                    <Link href={`/blog/${post.slug}`}>
+                      <h3 className="font-serif text-xl sm:text-2xl font-normal text-obsidian mt-2 leading-snug group-hover:text-deep-sea transition-colors">
+                        {post.title}
+                      </h3>
+                    </Link>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-umber font-light line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-3 border-t border-obsidian/8 flex items-center justify-between">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-deep-sea hover:text-terracotta transition-colors font-semibold"
+                  >
+                    Read Article
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href={`/rooms#${post.relatedRoomId}`}
+                    className="text-[11px] font-mono text-driftwood hover:text-obsidian transition-colors"
+                  >
+                    Suggested Room →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HotelCtaBanner
+        eyebrow="Planning Your Puri Dates?"
+        title="Ask our local reception team for temple timings & direct rates."
+        whatsappText="Namaste Shakuntala Palace Puri! I am reading your Puri Travel Journal and would like help planning my upcoming stay and darshan."
+      />
+    </>
+  );
+}

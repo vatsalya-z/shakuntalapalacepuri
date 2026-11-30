@@ -1,0 +1,151 @@
+import type { Metadata, Viewport } from "next";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  JetBrains_Mono,
+} from "next/font/google";
+import "./globals.css";
+import { HOTEL_BRAND } from "@/lib/hotel-data";
+import { SEO_METADATA, SITE_URL } from "@/lib/seo-config";
+import { HotelJsonLd } from "@/components/seo/HotelJsonLd";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { BookingProvider } from "@/components/booking/BookingContext";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { GlobalFloatingCta } from "@/components/layout/GlobalFloatingCta";
+import { BookingBottomSheet } from "@/components/booking/BookingBottomSheet";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SEO_METADATA.title,
+    template: SEO_METADATA.titleTemplate,
+  },
+  description: SEO_METADATA.description,
+  keywords: SEO_METADATA.keywords,
+  authors: [{ name: HOTEL_BRAND.fullName, url: SITE_URL }],
+  creator: HOTEL_BRAND.fullName,
+  publisher: HOTEL_BRAND.fullName,
+  applicationName: HOTEL_BRAND.name,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: `${HOTEL_BRAND.name} Puri`,
+    title: SEO_METADATA.title,
+    description: SEO_METADATA.description,
+    images: [
+      {
+        url: SEO_METADATA.ogImage,
+        width: 1200,
+        height: 675,
+        alt: "Shakuntala Palace Puri — Modern Indian Coastal Luxury Boutique Hotel near Golden Beach",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_METADATA.title,
+    description: SEO_METADATA.description,
+    images: [SEO_METADATA.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: HOTEL_BRAND.name,
+  },
+  other: {
+    "geo.region": "IN-OR",
+    "geo.placename": "Puri, Odisha",
+    "geo.position": `${HOTEL_BRAND.coordinates.lat};${HOTEL_BRAND.coordinates.lng}`,
+    ICBM: `${HOTEL_BRAND.coordinates.lat}, ${HOTEL_BRAND.coordinates.lng}`,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#102D2F" },
+    { media: "(prefers-color-scheme: dark)", color: "#102D2F" },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en-IN"
+      className={`${cormorant.variable} ${manrope.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs.txt — AI Summary"
+          href="/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs-full.txt — Complete Hospitality Dossier"
+          href="/llms-full.txt"
+        />
+      </head>
+      <body className="min-h-screen bg-ivory text-obsidian font-sans antialiased">
+        <HotelJsonLd />
+        <MotionProvider>
+          <BookingProvider>
+            <Navbar />
+            <main id="main-content">{children}</main>
+            <Footer />
+            <MobileBottomNav />
+            <GlobalFloatingCta />
+            <BookingBottomSheet />
+          </BookingProvider>
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}

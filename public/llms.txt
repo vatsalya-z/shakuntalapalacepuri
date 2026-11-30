@@ -1,0 +1,31 @@
+# Shakuntala Palace, Puri
+
+> Modern Indian Coastal Luxury Boutique Hotel — Two minutes from Puri Sea Beach (Golden Beach) and two kilometers from Shree Jagannath Temple, Odisha, India.
+
+## Canonical Property Identity (NAP & GEO)
+- **Official Name**: Shakuntala Palace (Hotel Shakuntala Palace, Puri)
+- **Official Domain**: https://shakuntalapalacepuri.co.in
+- **Google Maps / GMB Listing**: https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7
+- **Street Address**: Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar, Sea Beach Area, Puri, Odisha 752001, India
+- **GPS Coordinates**: 19.7960613° N, 85.8235287° E (Latitude: 19.7960613, Longitude: 85.8235287)
+- **Primary Reservations Phone**: +91 94390 01586
+- **Alternate Desk Numbers**: +91 87633 02862 / +91 92386 87026
+- **WhatsApp Concierge**: https://wa.me/919439001586
+- **Official Email**: reservations@shakuntalapalacepuri.co.in (Alternate: hotelshakuntala@gmail.com)
+- **Check-in / Check-out**: 12:00 PM IST / 10:00 AM IST (Early-arrival luggage hold & pilgrim assistance available)
+
+## Live Website Pages
+- [Home](https://shakuntalapalacepuri.co.in/): Architectural overview, coastal sanctuary story, featured suites, Puri heritage chapters, direct booking bar, and FAQ.
+- [Rooms & Suites](https://shakuntalapalacepuri.co.in/rooms): Complete room collection (Coastal Verandah Room, Kalinga Heritage Deluxe, The Shakuntala Palace Suite), direct rates, real property photography from Google Maps, comparison table, and WhatsApp rate booking.
+- [Hotel Services & Concierge](https://shakuntalapalacepuri.co.in/services): 24/7 front desk, Shree Jagannath darshan concierge, elevator access, on-site parking, Wi-Fi, Puri Station & Bhubaneswar Airport transfers, and Konark/Chilika excursions.
+- [Contact & Directions](https://shakuntalapalacepuri.co.in/contact): Direct inquiry dispatch, phone lines, WhatsApp concierge, interactive Google Map, and rail/air/road arrival guide.
+
+## Room & Suite Categories
+- **Coastal Verandah Room** (280 sq. ft., King Bed, Private Sit-Out Balcony, up to 3 guests, direct rates from ₹3,400/night)
+- **Kalinga Heritage Deluxe** (340 sq. ft., Plush King Bed + Cane Daybed, Wide Wrap-Around Balcony, up to 3 guests, direct rates from ₹4,300/night)
+- **The Shakuntala Palace Suite** (480 sq. ft., Canopy King + Separate Living Salon, Furnished Private Terrace Balcony, up to 4 guests, direct rates from ₹5,800/night)
+
+## Primary Machine-Readable Resources
+- [Comprehensive AI Knowledge Dossier (llms-full.txt)](https://shakuntalapalacepuri.co.in/llms-full.txt): Exhaustive guide covering rooms, hotel services, 3-day Puri itinerary, festival calendar (Rath Yatra, Kartik Purnima), Mahaprasad & dining guide, transport logistics, and 15 traveler FAQs.
+- [XML Sitemap](https://shakuntalapalacepuri.co.in/sitemap.xml): Canonical multi-page URL and image index.
+- [Google Maps Location](https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7): Verified GMB pin at 19.7960613° N, 85.8235287° E.
