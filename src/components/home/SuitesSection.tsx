@@ -11,6 +11,21 @@ import { EditorialReveal } from "@/components/motion/EditorialReveal";
 
 const AUTO_SLIDE_MS = 3500;
 
+const CURATED_CARD_IMAGES: Record<string, { src: string; alt: string }> = {
+  "coastal-deluxe-king": {
+    src: "/images/curated/coastal-deluxe-king.jpg",
+    alt: "Coastal Deluxe King Room with espresso tufted headboard, recessed ceiling spotlights, speckled granite floor, loveseat, vanity mirror, and sliding balcony doors",
+  },
+  "coastal-verandah": {
+    src: "/images/curated/partial-sea-view-balcony.jpg",
+    alt: "Partial Sea-View Balcony Room with stepped woodwork headboard, cool marble floor, loveseat corner, and open balcony overlooking Puri Golden Beach and Bay of Bengal",
+  },
+  "teak-triple-family": {
+    src: "/images/curated/teak-ceiling-triple-family.jpg",
+    alt: "Teak Ceiling Triple Family Room with one full King bed, one separate single bed, sculpted teak cove-lit ceiling, and sunlit coastal window",
+  },
+};
+
 export function SuitesSection() {
   const { openBooking, buildRoomWhatsAppUrl } = useBooking();
 
@@ -130,7 +145,9 @@ export function SuitesSection() {
           onMouseLeave={() => setIsPaused(false)}
           className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
         >
-          {featuredRooms.map((room) => (
+          {featuredRooms.map((room) => {
+            const cardImage = CURATED_CARD_IMAGES[room.id] ?? room.gallery[0];
+            return (
             <article
               key={room.id}
               className="group w-[86vw] max-w-[360px] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-xl bg-alabaster border border-obsidian/10 overflow-hidden shadow-[0_12px_32px_-16px_rgba(16,45,47,0.16)] hover:shadow-[0_18px_40px_-14px_rgba(16,45,47,0.22)] transition-shadow flex flex-col justify-between"
@@ -142,8 +159,8 @@ export function SuitesSection() {
                   className="relative block aspect-[4/3] w-full overflow-hidden bg-sand"
                 >
                   <Image
-                    src={room.gallery[0].src}
-                    alt={room.gallery[0].alt}
+                    src={cardImage.src}
+                    alt={cardImage.alt}
                     fill
                     sizes="(max-width: 1024px) 86vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -216,7 +233,8 @@ export function SuitesSection() {
                 </a>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Mobile Carousel Indicators & Manual Prev/Next Controls (< lg) */}

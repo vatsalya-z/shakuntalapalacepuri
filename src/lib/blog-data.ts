@@ -50,9 +50,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-22",
     readTime: "7 min read",
     author: "Shakuntala Palace Concierge Desk",
-    coverImage: "/images/sanctuary-detail.png",
+    coverImage: "/images/journal/jagannath-darshan-guide.jpg",
     coverAlt:
-      "Brass jasmine offering and sunlit sandstone craft inspired by Shree Jagannath Temple Puri",
+      "Early-dawn Mangal Alati view of Shree Jagannath Temple Singhadwara, Aruna Stambha, Nilachakra, and calm morning pilgrims in Puri",
     featured: true,
     relatedRoomId: "kalinga-heritage-deluxe",
     seoKeywords: [
@@ -111,9 +111,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-19",
     readTime: "5 min read",
     author: "Editorial Desk, Puri",
-    coverImage: "/images/puri-golden-beach.png",
+    coverImage: "/images/journal/golden-beach-morning-rituals.jpg",
     coverAlt:
-      "Golden Beach Puri Odisha at sunrise along the Bay of Bengal two minutes from Shakuntala Palace",
+      "Sunrise morning ritual on Puri Blue Flag Golden Beach with steaming clay kulhad tea on a coastal boardwalk rail and walkers along the Bay of Bengal shore",
     relatedRoomId: "coastal-verandah",
     seoKeywords: [
       "hotel 2 minutes from Puri Golden Beach",
@@ -157,9 +157,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-16",
     readTime: "8 min read",
     author: "Shakuntala Palace Travel Desk",
-    coverImage: "/images/hero-palace.png",
+    coverImage: "/images/journal/puri-konark-chilika-itinerary.jpg",
     coverAlt:
-      "Coastal Odisha architecture inspiration for Puri Konark and Chilika family travel",
+      "Golden afternoon coastal Odisha journey showing Konark Sun Temple carved stone chariot wheel beside palm groves and Chilika coastal boats",
     relatedRoomId: "teak-triple-family",
     seoKeywords: [
       "3 day Puri Konark Chilika family itinerary",
