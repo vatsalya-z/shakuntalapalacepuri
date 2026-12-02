@@ -6,7 +6,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { HOTEL_BRAND, PURI_CHAPTERS } from "@/lib/hotel-data";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function PuriStorySection() {
   const [activeChapter, setActiveChapter] = useState(0);
@@ -15,13 +17,13 @@ export function PuriStorySection() {
   return (
     <section
       id="puri"
-      className="relative bg-sand/55 py-16 sm:py-20 lg:py-24 border-b border-obsidian/8"
+      className="relative bg-sand/55 py-16 sm:py-20 lg:py-24 border-b border-obsidian/8 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Asymmetric Showcase matching Image 3 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Interactive Chapter Photography */}
-          <div className="lg:col-span-6 space-y-3">
+          {/* Left: Interactive Chapter Photography (direction: left -> right) */}
+          <Reveal direction="left" className="lg:col-span-6 space-y-3">
             <AnimatePresence mode="wait">
               <motion.div
                 key={chapter.id}
@@ -29,14 +31,16 @@ export function PuriStorySection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.4 }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.22)]"
+                className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.22)] hover:shadow-[0_24px_56px_-18px_rgba(16,45,47,0.3)] transition-shadow duration-500"
               >
                 <Image
                   src={chapter.image}
                   alt={chapter.imageAlt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
@@ -75,10 +79,10 @@ export function PuriStorySection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: Landmarks & Editorial Context */}
-          <div className="lg:col-span-6 space-y-5">
+          {/* Right: Landmarks & Editorial Context (direction: right -> left) */}
+          <Reveal direction="right" className="lg:col-span-6 space-y-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta mb-2">
                 {chapter.subtitle}
@@ -129,7 +133,7 @@ export function PuriStorySection() {
                 <ArrowRight className="h-3.5 w-3.5 text-brass" />
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

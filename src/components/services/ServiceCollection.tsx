@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   Bell,
   Sparkles,
@@ -64,6 +66,8 @@ const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
 };
 
 export function ServiceCollection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="services-collection"
@@ -76,12 +80,9 @@ export function ServiceCollection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Section Header Matching Reference */}
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        {/* Section Header */}
+        <Reveal
+          direction="right"
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12"
         >
           <div className="space-y-2">
@@ -104,7 +105,7 @@ export function ServiceCollection() {
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* 4-Column Photo-Card Grid on Desktop, 2-Col Tablet, 1-Col Mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -121,16 +122,20 @@ export function ServiceCollection() {
             return (
               <motion.article
                 key={service.id}
-                initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 24, scale: 0.97 }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.45,
-                  delay: (index % 4) * 0.05,
+                  duration: prefersReducedMotion ? 0 : 0.5,
+                  delay: prefersReducedMotion ? 0 : (index % 4) * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ y: -4 }}
-                className="group rounded-2xl bg-alabaster text-obsidian overflow-hidden shadow-[0_18px_40px_-20px_rgba(16,45,47,0.55)] flex flex-col border border-alabaster/20 hover:border-brass/80 transition-all duration-300"
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                className="group rounded-2xl bg-alabaster text-obsidian overflow-hidden shadow-[0_18px_40px_-20px_rgba(16,45,47,0.55)] hover:shadow-[0_24px_48px_-18px_rgba(16,45,47,0.7)] flex flex-col border border-alabaster/20 hover:border-brass/80 transition-all duration-300 will-change-[transform,opacity]"
               >
                 {/* Top Photo */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
@@ -138,6 +143,8 @@ export function ServiceCollection() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
+                    placeholder="blur"
+                    blurDataURL={SAND_BLUR_DATA_URL}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />

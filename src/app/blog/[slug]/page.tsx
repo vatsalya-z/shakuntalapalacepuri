@@ -13,6 +13,9 @@ import {
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { HOTEL_BRAND, SUITES } from "@/lib/hotel-data";
 import { SITE_URL, buildPageMetadata } from "@/lib/seo-config";
+import { MIDNIGHT_BLUR_DATA_URL, SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
+import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 import { BlogSidebarCta } from "@/components/blog/BlogSidebarCta";
 
@@ -142,19 +145,21 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
             </div>
 
             <h1 className="font-serif text-[clamp(2rem,4.4vw,3.6rem)] font-normal leading-[1.08] text-alabaster max-w-4xl">
-              {post.title}
+              <EditorialReveal immediate>{post.title}</EditorialReveal>
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-ivory/80 font-light max-w-3xl leading-relaxed">
               {post.excerpt}
             </p>
 
-            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl shadow-2xl border border-alabaster/12">
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl shadow-2xl border border-alabaster/12 bg-midnight">
               <Image
                 src={post.coverImage}
                 alt={post.coverAlt}
                 fill
                 priority
+                placeholder="blur"
+                blurDataURL={MIDNIGHT_BLUR_DATA_URL}
                 sizes="(max-width: 1200px) 100vw, 1160px"
                 className="object-cover"
               />
@@ -163,12 +168,13 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
         </header>
 
         {/* Magazine Reading Body + Sticky Booking Sidebar */}
-        <section className="bg-ivory coastal-grain py-14 sm:py-20">
+        <section className="bg-ivory coastal-grain py-14 sm:py-20 overflow-x-clip">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Main Editorial Column */}
             <div className="lg:col-span-8 space-y-10">
               {/* Key Takeaways Box */}
-              <div className="rounded-3xl bg-sand p-6 sm:p-8 hairline-border">
+              <Reveal direction="left">
+                <div className="rounded-3xl bg-sand p-6 sm:p-8 hairline-border">
                 <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-4">
                   <Sparkles className="h-3.5 w-3.5 text-brass" />
                   Quick Stay &amp; Travel Highlights
@@ -181,12 +187,14 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </Reveal>
 
               {/* Structured Reading Sections */}
               <div className="space-y-9">
                 {post.sections.map((section) => (
-                  <section key={section.heading} className="space-y-4">
+                  <Reveal key={section.heading} direction="up">
+                    <section className="space-y-4">
                     <h2 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian leading-snug">
                       {section.heading}
                     </h2>
@@ -211,7 +219,8 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                         ))}
                       </ul>
                     )}
-                  </section>
+                    </section>
+                  </Reveal>
                 ))}
               </div>
 
@@ -276,7 +285,8 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
 
             {/* Sticky Hospitality Sidebar */}
             <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              <div className="rounded-3xl bg-deep-sea text-alabaster p-7 space-y-5 shadow-xl">
+              <Reveal direction="right" className="space-y-6">
+                <div className="rounded-3xl bg-deep-sea text-alabaster p-7 space-y-5 shadow-xl">
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass">
                   Direct Coastal Stay
                 </p>
@@ -312,15 +322,16 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </Reveal>
             </aside>
           </div>
         </section>
 
         {/* Continue Reading Strip */}
-        <section className="bg-sand py-14 sm:py-18 border-t border-obsidian/10">
+        <section className="bg-sand py-14 sm:py-18 border-t border-obsidian/10 overflow-x-clip">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
-            <div className="flex items-end justify-between gap-4 mb-8">
+            <Reveal direction="left" className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta">
                   Continue Reading
@@ -336,35 +347,43 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
                 All Articles
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map((rp) => (
-                <Link
+              {relatedPosts.map((rp, idx) => (
+                <Reveal
                   key={rp.slug}
-                  href={`/blog/${rp.slug}`}
-                  className="group rounded-2xl bg-alabaster overflow-hidden hairline-border hover:shadow-md transition-shadow flex flex-col justify-between"
+                  direction="up"
+                  delay={idx * 0.1}
+                  className="h-full"
                 >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <Image
-                        src={rp.coverImage}
-                        alt={rp.coverAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
+                  <Link
+                    href={`/blog/${rp.slug}`}
+                    className="group h-full rounded-2xl bg-alabaster overflow-hidden hairline-border hover:shadow-[0_20px_44px_-16px_rgba(16,45,47,0.22)] transition-shadow duration-500 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
+                        <Image
+                          src={rp.coverImage}
+                          alt={rp.coverAlt}
+                          fill
+                          placeholder="blur"
+                          blurDataURL={SAND_BLUR_DATA_URL}
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        />
+                      </div>
+                      <div className="p-5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">
+                          {rp.category} · {rp.readTime}
+                        </span>
+                        <h3 className="font-serif text-lg text-obsidian mt-1.5 leading-snug group-hover:text-deep-sea transition-colors">
+                          {rp.title}
+                        </h3>
+                      </div>
                     </div>
-                    <div className="p-5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">
-                        {rp.category} · {rp.readTime}
-                      </span>
-                      <h3 className="font-serif text-lg text-obsidian mt-1.5 leading-snug group-hover:text-deep-sea transition-colors">
-                        {rp.title}
-                      </h3>
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>

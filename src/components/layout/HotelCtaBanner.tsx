@@ -4,6 +4,7 @@ import { ArrowRight, PhoneCall } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
 import { useBooking } from "@/components/booking/BookingContext";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface HotelCtaBannerProps {
   eyebrow?: string;
@@ -26,7 +27,8 @@ export function HotelCtaBanner({
   return (
     <section className="relative bg-sand/70 py-14 sm:py-16 border-t border-obsidian/10">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="rounded-xl bg-midnight text-alabaster p-5 sm:p-10 lg:p-12 shadow-[0_24px_56px_-22px_rgba(16,45,47,0.45)] border border-alabaster/10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-8">
+        <Reveal direction="zoom">
+          <div className="rounded-xl bg-midnight text-alabaster p-5 sm:p-10 lg:p-12 shadow-[0_24px_56px_-22px_rgba(16,45,47,0.45)] border border-alabaster/10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-8">
           <div className="max-w-2xl space-y-2.5">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brass">
               {eyebrow}
@@ -68,6 +70,7 @@ export function HotelCtaBanner({
             </a>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MIDNIGHT_BLUR_DATA_URL, SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import {
   ArrowUpRight,
   CalendarCheck,
@@ -32,6 +33,8 @@ import {
   GMB_CATEGORY_PHOTOS,
 } from "@/lib/gmb-gallery-manifest";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HeroParallax } from "@/components/motion/HeroParallax";
+import { Reveal } from "@/components/motion/Reveal";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 import { useBooking } from "@/components/booking/BookingContext";
 
@@ -98,6 +101,7 @@ const EDITORS_PICK_BENTO: GalleryItem[] = [
 
 export function GalleryClientView() {
   const { openBooking } = useBooking();
+  const prefersReducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>("all");
   const [gridDensity, setGridDensity] = useState<"editorial" | "compact">(
     "editorial"
@@ -269,24 +273,23 @@ export function GalleryClientView() {
 
   return (
     <>
-      {/* 1. Cinematic Luxury Hero: Clean 16:10 Mobile Gallery Exhibition Showcase (< md), Full Bleed Gradient-Free Desktop (md+) */}
+      {/* 1. Cinematic Luxury Hero */}
       <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] bg-midnight text-alabaster md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
-        >
+        <HeroParallax className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden">
           <div className="relative w-full h-full animate-cinematic-zoom">
             <Image
               src="/images/gallery/hero-gallery-archive.jpg"
               alt="Curated coastal photography exhibition hallway inside Shakuntala Palace Puri featuring framed Golden Beach, temple, and balcony scenes"
               fill
               priority
+              placeholder="blur"
+              blurDataURL={MIDNIGHT_BLUR_DATA_URL}
               unoptimized
               sizes="100vw"
               className="object-cover object-center"
             />
           </div>
-        </div>
+        </HeroParallax>
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-4 pb-10 sm:pt-5 sm:pb-12 md:py-0">
           <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/85 mb-2.5 sm:mb-3">
@@ -377,9 +380,12 @@ export function GalleryClientView() {
       </section>
 
       {/* 2. Editor's Pick Asymmetric 5-Photo Spotlight Bento */}
-      <section className="bg-sand py-14 sm:py-18 border-b border-obsidian/10">
+      <section className="bg-sand py-14 sm:py-18 border-b border-obsidian/10 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <Reveal
+            direction="left"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+          >
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="h-[1px] w-8 bg-brass" aria-hidden="true" />
@@ -399,18 +405,30 @@ export function GalleryClientView() {
               Inspect 6 Room Categories
               <ArrowUpRight className="h-3.5 w-3.5 text-terracotta" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-5">
             {EDITORS_PICK_BENTO.map((tile, idx) => {
               const isHeroTile = idx === 0;
               return (
-                <button
+                <motion.button
                   key={tile.id}
                   type="button"
                   onClick={() => openLightboxWithPool(EDITORS_PICK_BENTO, idx)}
                   aria-label={`View ${tile.title} in full screen`}
-                  className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-obsidian text-left hairline-border shadow-md ${
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: 20, scale: 0.97 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.55,
+                    delay: prefersReducedMotion ? 0 : idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-obsidian text-left hairline-border shadow-md hover:shadow-[0_24px_48px_-16px_rgba(16,45,47,0.34)] transition-shadow duration-500 will-change-[transform,opacity] ${
                     isHeroTile
                       ? "col-span-2 lg:col-span-6 lg:row-span-2 aspect-[16/10] lg:aspect-auto min-h-[220px] sm:min-h-[280px] lg:min-h-[440px]"
                       : "col-span-1 lg:col-span-3 aspect-[4/3]"
@@ -420,6 +438,8 @@ export function GalleryClientView() {
                     src={tile.src}
                     alt={tile.alt}
                     fill
+                    placeholder="blur"
+                    blurDataURL={SAND_BLUR_DATA_URL}
                     sizes={
                       isHeroTile
                         ? "(max-width: 1024px) 100vw, 50vw"
@@ -452,7 +472,7 @@ export function GalleryClientView() {
                       </p>
                     )}
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -568,8 +588,20 @@ export function GalleryClientView() {
                 idx === 0;
 
               return (
-                <div
+                <motion.div
                   key={item.id}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: 20, scale: 0.97 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.5,
+                    delay: prefersReducedMotion ? 0 : (idx % 6) * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   onClick={() => openLightboxWithPool(filteredItems, idx)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -580,7 +612,7 @@ export function GalleryClientView() {
                   role="button"
                   tabIndex={0}
                   aria-label={`Inspect ${item.title} in full screen`}
-                  className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-obsidian cursor-pointer hairline-border shadow-[0_14px_38px_-16px_rgba(27,23,20,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
+                  className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-obsidian cursor-pointer hairline-border shadow-[0_14px_38px_-16px_rgba(27,23,20,0.22)] hover:shadow-[0_24px_48px_-16px_rgba(16,45,47,0.34)] transition-shadow duration-500 will-change-[transform,opacity] focus:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
                     isWide
                       ? "sm:col-span-2 aspect-[16/10] sm:aspect-[16/9]"
                       : "aspect-[4/3]"
@@ -590,6 +622,8 @@ export function GalleryClientView() {
                     src={item.src}
                     alt={item.alt}
                     fill
+                    placeholder="blur"
+                    blurDataURL={SAND_BLUR_DATA_URL}
                     sizes={
                       isWide
                         ? "(max-width: 1024px) 100vw, 66vw"
@@ -645,7 +679,7 @@ export function GalleryClientView() {
                       <span className="hidden sm:inline">Ask</span>
                     </a>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -753,6 +787,8 @@ export function GalleryClientView() {
                   src={activePhoto.src}
                   alt={activePhoto.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
                   sizes="95vw"
                   className="object-contain"
                   priority

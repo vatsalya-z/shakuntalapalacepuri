@@ -13,6 +13,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
 import { CONTACT_METADATA, SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ContactFormCard } from "@/components/contact/ContactFormCard";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -91,10 +92,10 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Details + Interactive Form */}
-      <section className="bg-ivory coastal-grain py-16 sm:py-24">
+      <section className="bg-ivory coastal-grain py-16 sm:py-24 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Verified Contact & Map */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Left: Verified Contact & Map (direction: left -> right) */}
+          <Reveal direction="left" className="lg:col-span-6 space-y-6">
             <div className="rounded-3xl bg-alabaster p-6 sm:p-8 hairline-border space-y-5">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta">
@@ -177,59 +178,67 @@ export default function ContactPage() {
                 className="h-full w-full border-0"
               />
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: Direct Inquiry Form */}
-          <div className="lg:col-span-6">
+          {/* Right: Direct Inquiry Form (direction: right -> left) */}
+          <Reveal direction="right" className="lg:col-span-6">
             <ContactFormCard />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Arrival Guide */}
-      <section className="bg-sand py-16 border-t border-obsidian/10">
+      <section className="bg-sand py-16 border-t border-obsidian/10 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-driftwood mb-2">
-            How to Reach Us
-          </p>
-          <h2 className="font-serif text-3xl text-obsidian mb-8">
-            Arrival from Airport, Rail &amp; Highway
-          </h2>
+          <Reveal direction="left">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-driftwood mb-2">
+              How to Reach Us
+            </p>
+            <h2 className="font-serif text-3xl text-obsidian mb-8">
+              Arrival from Airport, Rail &amp; Highway
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
-              <Plane className="h-5 w-5 text-terracotta" />
-              <h3 className="font-serif text-2xl text-obsidian">
-                By Air (BBI Airport)
-              </h3>
-              <p className="text-sm text-umber leading-relaxed">
-                62 km (~90 mins) from Biju Patnaik International Airport,
-                Bhubaneswar via NH-316. Private airport cabs arranged on call.
-              </p>
-            </div>
+          <RevealGroup stagger={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <RevealItem direction="up" className="h-full">
+              <div className="h-full rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
+                <Plane className="h-5 w-5 text-terracotta" />
+                <h3 className="font-serif text-2xl text-obsidian">
+                  By Air (BBI Airport)
+                </h3>
+                <p className="text-sm text-umber leading-relaxed">
+                  62 km (~90 mins) from Biju Patnaik International Airport,
+                  Bhubaneswar via NH-316. Private airport cabs arranged on call.
+                </p>
+              </div>
+            </RevealItem>
 
-            <div className="rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
-              <Train className="h-5 w-5 text-terracotta" />
-              <h3 className="font-serif text-2xl text-obsidian">
-                By Rail (Puri Station)
-              </h3>
-              <p className="text-sm text-umber leading-relaxed">
-                Just 3.2 km (~10 mins) from Puri Railway Station toward
-                Swargadwar Sea Beach on Gopal Ballabh Road behind Puri Hotel.
-              </p>
-            </div>
+            <RevealItem direction="up" className="h-full">
+              <div className="h-full rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
+                <Train className="h-5 w-5 text-terracotta" />
+                <h3 className="font-serif text-2xl text-obsidian">
+                  By Rail (Puri Station)
+                </h3>
+                <p className="text-sm text-umber leading-relaxed">
+                  Just 3.2 km (~10 mins) from Puri Railway Station toward
+                  Swargadwar Sea Beach on Gopal Ballabh Road behind Puri Hotel.
+                </p>
+              </div>
+            </RevealItem>
 
-            <div className="rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
-              <Car className="h-5 w-5 text-terracotta" />
-              <h3 className="font-serif text-2xl text-obsidian">
-                By Road &amp; Parking
-              </h3>
-              <p className="text-sm text-umber leading-relaxed">
-                Smooth highway access via NH-316 and Puri–Konark Marine Drive.
-                Dedicated on-site guest parking is available at the property.
-              </p>
-            </div>
-          </div>
+            <RevealItem direction="up" className="h-full">
+              <div className="h-full rounded-2xl bg-alabaster p-6 hairline-border space-y-2.5">
+                <Car className="h-5 w-5 text-terracotta" />
+                <h3 className="font-serif text-2xl text-obsidian">
+                  By Road &amp; Parking
+                </h3>
+                <p className="text-sm text-umber leading-relaxed">
+                  Smooth highway access via NH-316 and Puri–Konark Marine Drive.
+                  Dedicated on-site guest parking is available at the property.
+                </p>
+              </div>
+            </RevealItem>
+          </RevealGroup>
         </div>
       </section>
     </>

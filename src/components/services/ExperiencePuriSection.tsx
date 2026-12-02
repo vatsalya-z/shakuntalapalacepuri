@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { MapPin } from "lucide-react";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface DestinationCard {
   id: string;
@@ -58,15 +60,14 @@ const PURI_DESTINATIONS: DestinationCard[] = [
 ];
 
 export function ExperiencePuriSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <section className="bg-ivory py-16 sm:py-20">
+    <section className="bg-ivory py-16 sm:py-20 overflow-x-clip">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Header Matching Reference 2-Column Split */}
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        <Reveal
+          direction="left"
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10"
         >
           <div className="space-y-2">
@@ -83,28 +84,34 @@ export function ExperiencePuriSection() {
             beaches, and cultural highlights — independent public attractions
             supported by our travel desk.
           </p>
-        </motion.div>
+        </Reveal>
 
-        {/* 6-Column Horizontal Row on Desktop */}
+        {/* 6-Column Horizontal Row on Desktop (staggered) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {PURI_DESTINATIONS.map((dest, idx) => (
             <motion.article
               key={dest.id}
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 20, scale: 0.96 }
+              }
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.04,
+                duration: prefersReducedMotion ? 0 : 0.5,
+                delay: prefersReducedMotion ? 0 : idx * 0.07,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group rounded-2xl bg-alabaster p-2.5 hairline-border hover:border-brass/70 transition-colors shadow-[0_10px_28px_-20px_rgba(16,45,47,0.22)] text-center flex flex-col"
+              className="group rounded-2xl bg-alabaster p-2.5 hairline-border hover:border-brass/70 transition-all duration-300 shadow-[0_10px_28px_-20px_rgba(16,45,47,0.22)] hover:shadow-[0_18px_38px_-18px_rgba(16,45,47,0.3)] text-center flex flex-col will-change-[transform,opacity]"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-sand">
                 <Image
                   src={dest.image}
                   alt={dest.imageAlt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />

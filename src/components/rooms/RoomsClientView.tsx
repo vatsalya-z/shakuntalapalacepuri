@@ -29,7 +29,10 @@ import {
   type RoomFilterTag,
 } from "@/lib/hotel-data";
 import { GMB_CATEGORY_COUNTS } from "@/lib/gmb-gallery-manifest";
+import { MIDNIGHT_BLUR_DATA_URL, SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HeroParallax } from "@/components/motion/HeroParallax";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { useBooking } from "@/components/booking/BookingContext";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
@@ -146,8 +149,7 @@ export function RoomsClientView() {
       {/* 1. Compact Midnight Teal Hero: Clean 16:10 Mobile Room Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
       <section className="relative bg-ivory">
         <div className="relative bg-midnight text-alabaster flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
-          <div
-            aria-hidden="true"
+          <HeroParallax
             className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
           >
             <Image
@@ -155,6 +157,8 @@ export function RoomsClientView() {
               alt="Coastal Deluxe Suite with espresso tufted headboard and sea-view balcony at Shakuntala Palace Puri"
               fill
               priority
+              placeholder="blur"
+              blurDataURL={MIDNIGHT_BLUR_DATA_URL}
               quality={95}
               sizes="100vw"
               className="object-cover object-center"
@@ -164,7 +168,7 @@ export function RoomsClientView() {
               aria-hidden="true"
               className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
             />
-          </div>
+          </HeroParallax>
 
           {/* Targeted Desktop Left Scrim & Bottom Vignette: keeps headline legible while right suite & balcony stay bright and crisp */}
           <div
@@ -268,26 +272,31 @@ export function RoomsClientView() {
         </div>
       </div>
 
-      {/* 4. Image-Led Horizontal Room Showcase Cards */}
-      <section className="bg-ivory py-12 sm:py-16">
+      {/* 4. Image-Led Horizontal Room Showcase Cards (alternating left/right) */}
+      <section className="bg-ivory py-12 sm:py-16 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-6">
           <h2 className="sr-only">Available Room Categories</h2>
           {visibleSuites.map((suite, idx) => (
-            <RoomShowcaseCard
+            <Reveal
               key={suite.id}
-              suite={suite}
-              reversed={idx % 2 === 1}
-              onOpenLightbox={handleOpenLightbox}
-              onReserve={openBooking}
-            />
+              direction={idx % 2 === 0 ? "left" : "right"}
+              distance={24}
+            >
+              <RoomShowcaseCard
+                suite={suite}
+                reversed={idx % 2 === 1}
+                onOpenLightbox={handleOpenLightbox}
+                onReserve={openBooking}
+              />
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* 5. Deep Ocean In-Room Facilities Band */}
-      <section className="bg-deep-sea text-alabaster py-14 sm:py-16 border-y border-alabaster/10">
+      <section className="bg-deep-sea text-alabaster py-14 sm:py-16 border-y border-alabaster/10 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <Reveal direction="left" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass">
                 Included Across All Categories
@@ -304,39 +313,41 @@ export function RoomsClientView() {
               <span>Explore All Services</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <RevealGroup
+            stagger={0.07}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+          >
             {INCLUDED_IN_EVERY_ROOM.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-alabaster/12 bg-midnight/60 p-4 flex items-start gap-3"
-                >
-                  <Icon className="h-5 w-5 text-brass shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-medium text-alabaster">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-ivory/72 mt-1 leading-relaxed">
-                      {item.detail}
-                    </p>
+                <RevealItem key={item.title} direction="up" className="h-full">
+                  <div className="h-full rounded-xl border border-alabaster/12 bg-midnight/60 p-4 flex items-start gap-3">
+                    <Icon className="h-5 w-5 text-brass shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-alabaster">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-ivory/72 mt-1 leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* 6. Comparison Ledger & Verified Stay Policies */}
       <section
         id="compare-rooms"
-        className="bg-sand/65 py-14 sm:py-20 border-b border-obsidian/8"
+        className="bg-sand/65 py-14 sm:py-20 border-b border-obsidian/8 overflow-x-clip"
       >
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <Reveal direction="right" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1.5">
                 Quick Comparison
@@ -348,7 +359,7 @@ export function RoomsClientView() {
             <p className="text-xs font-mono text-umber uppercase tracking-[0.12em]">
               Zero OTA commissions on direct booking
             </p>
-          </div>
+          </Reveal>
 
           {/* Mobile Stacked Comparison Cards (< md): Every spec & tariff visible without horizontal cutoff */}
           <div className="md:hidden space-y-3.5">
@@ -570,6 +581,8 @@ export function RoomsClientView() {
                 src={activeLightboxPhoto.src}
                 alt={activeLightboxPhoto.alt}
                 fill
+                placeholder="blur"
+                blurDataURL={SAND_BLUR_DATA_URL}
                 sizes="95vw"
                 className="object-contain"
               />

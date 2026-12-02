@@ -8,6 +8,8 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SUITES } from "@/lib/hotel-data";
 import { useBooking } from "@/components/booking/BookingContext";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 
 const AUTO_SLIDE_MS = 3500;
 
@@ -113,11 +115,14 @@ export function SuitesSection() {
   return (
     <section
       id="rooms"
-      className="relative bg-sand/75 py-14 sm:py-20 lg:py-24 border-b border-obsidian/8"
+      className="relative bg-sand/75 py-14 sm:py-20 lg:py-24 border-b border-obsidian/8 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-10">
+        {/* Header Row (alternate direction: right -> left) */}
+        <Reveal
+          direction="right"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-10"
+        >
           <div>
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1.5 sm:mb-2">
               Curated Accommodation
@@ -134,7 +139,7 @@ export function SuitesSection() {
             <span>View All Rooms</span>
             <ArrowRight className="h-4 w-4 text-brass" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Desktop 3-Column Grid + Mobile Auto-Advancing Left-to-Right Horizontal Carousel */}
         <div
@@ -145,15 +150,20 @@ export function SuitesSection() {
           onMouseLeave={() => setIsPaused(false)}
           className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
         >
-          {featuredRooms.map((room) => {
+          {featuredRooms.map((room, idx) => {
             const cardImage = CURATED_CARD_IMAGES[room.id] ?? room.gallery[0];
             return (
-            <article
+            <Reveal
               key={room.id}
-              className="group w-[86vw] max-w-[360px] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-xl bg-alabaster border border-obsidian/10 overflow-hidden shadow-[0_12px_32px_-16px_rgba(16,45,47,0.16)] hover:shadow-[0_18px_40px_-14px_rgba(16,45,47,0.22)] transition-shadow flex flex-col justify-between"
+              direction="up"
+              delay={idx * 0.1}
+              className="w-[86vw] max-w-[360px] lg:w-auto lg:max-w-none shrink-0 snap-start flex"
+            >
+            <article
+              className="group w-full rounded-xl bg-alabaster border border-obsidian/10 overflow-hidden shadow-[0_12px_32px_-16px_rgba(16,45,47,0.16)] hover:shadow-[0_20px_44px_-14px_rgba(16,45,47,0.26)] transition-shadow duration-500 flex flex-col justify-between"
             >
               <div>
-                {/* Clean Image Frame (No heavy overlay clutter) */}
+                {/* Clean Image Frame (Blur placeholder + hover zoom) */}
                 <Link
                   href="/rooms"
                   className="relative block aspect-[4/3] w-full overflow-hidden bg-sand"
@@ -162,8 +172,10 @@ export function SuitesSection() {
                     src={cardImage.src}
                     alt={cardImage.alt}
                     fill
+                    placeholder="blur"
+                    blurDataURL={SAND_BLUR_DATA_URL}
                     sizes="(max-width: 1024px) 86vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                 </Link>
 
@@ -233,6 +245,7 @@ export function SuitesSection() {
                 </a>
               </div>
             </article>
+            </Reveal>
             );
           })}
         </div>

@@ -22,7 +22,11 @@ import {
   ROOM_POLICIES,
   SUITES,
 } from "@/lib/hotel-data";
+import { MIDNIGHT_BLUR_DATA_URL, SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HeroParallax } from "@/components/motion/HeroParallax";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { RevealImage } from "@/components/motion/RevealImage";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -105,8 +109,7 @@ export default function AboutPage() {
       />
       {/* 1. Immersive About Hero Canvas: Clean 16:10 Mobile Sunset & Temple Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
       <section className="relative w-full overflow-hidden flex flex-col md:flex-row md:items-center md:min-h-[66svh] bg-midnight text-alabaster">
-        <div
-          aria-hidden="true"
+        <HeroParallax
           className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
         >
           <Image
@@ -114,6 +117,8 @@ export default function AboutPage() {
             alt="Shree Jagannath Temple and Puri Golden Beach at Sunset - Shakuntala Palace Puri"
             fill
             priority
+            placeholder="blur"
+            blurDataURL={MIDNIGHT_BLUR_DATA_URL}
             quality={95}
             sizes="100vw"
             className="object-cover object-center md:object-[80%_center] lg:object-[84%_center]"
@@ -124,7 +129,7 @@ export default function AboutPage() {
             aria-hidden="true"
             className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
           />
-        </div>
+        </HeroParallax>
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-10 sm:pt-4 sm:pb-12 md:pt-32 md:pb-20">
           <nav
@@ -153,10 +158,10 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Coastal Architecture & Story */}
-      <section className="bg-ivory py-14 sm:py-20 lg:py-24 border-b border-obsidian/8">
+      <section className="bg-ivory py-14 sm:py-20 lg:py-24 border-b border-obsidian/8 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <Reveal direction="left" className="lg:col-span-6 space-y-5">
               <div className="space-y-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta">
                   Our Sanctuary in Swargadwar
@@ -224,39 +229,44 @@ export default function AboutPage() {
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
-            </div>
+            </Reveal>
 
-            {/* Right Authentic Hotel Photo Stack */}
+            {/* Right Authentic Hotel Photo Stack (direction: right -> left + staggered thumbnails) */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.22)]">
-                <Image
-                  src="/images/hotel-facade-front-hd.jpg"
-                  alt="Shakuntala Palace front symmetrical exterior on Gopal Ballabh Road, Puri"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-[48.5%_center]"
-                />
-              </div>
+              <RevealImage
+                src="/images/hotel-facade-front-hd.jpg"
+                alt="Shakuntala Palace front symmetrical exterior on Gopal Ballabh Road, Puri"
+                fill
+                direction="right"
+                blurDataURL={SAND_BLUR_DATA_URL}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                wrapperClassName="aspect-[16/10] w-full rounded-xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.22)] bg-sand"
+                className="object-cover object-[48.5%_center]"
+              />
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-obsidian/10">
-                  <Image
-                    src="/images/gmb/shakuntala-real-1.jpg"
-                    alt="Evening exterior lights at Shakuntala Palace Puri"
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-obsidian/10">
-                  <Image
-                    src="/images/rooms/room-26.jpg"
-                    alt="Sea-view verandah bedroom inside Shakuntala Palace Puri"
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
+                <RevealImage
+                  src="/images/gmb/shakuntala-real-1.jpg"
+                  alt="Evening exterior lights at Shakuntala Palace Puri"
+                  fill
+                  direction="up"
+                  delay={0.1}
+                  blurDataURL={SAND_BLUR_DATA_URL}
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  wrapperClassName="aspect-[16/10] rounded-lg border border-obsidian/10 bg-sand"
+                  className="object-cover"
+                />
+                <RevealImage
+                  src="/images/rooms/room-26.jpg"
+                  alt="Sea-view verandah bedroom inside Shakuntala Palace Puri"
+                  fill
+                  direction="up"
+                  delay={0.2}
+                  blurDataURL={SAND_BLUR_DATA_URL}
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  wrapperClassName="aspect-[16/10] rounded-lg border border-obsidian/10 bg-sand"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
@@ -264,55 +274,58 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Deep Ocean Pillars Band */}
-      <section className="bg-deep-sea text-alabaster py-14 sm:py-18 border-b border-alabaster/10">
+      <section className="bg-deep-sea text-alabaster py-14 sm:py-18 border-b border-alabaster/10 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-10">
-          <div className="max-w-2xl space-y-2">
+          <Reveal direction="right" className="max-w-2xl space-y-2">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass">
               Why Guests Return
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-alabaster">
               Our Coastal &amp; Pilgrim Commitments
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <RevealGroup
+            stagger={0.09}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
             {HOSPITALITY_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-alabaster/14 bg-midnight/60 p-5 space-y-3"
-                >
-                  <Icon className="h-5 w-5 text-brass" />
-                  <h3 className="font-serif text-xl font-medium text-alabaster">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm leading-relaxed text-ivory/78 font-light">
-                    {item.detail}
-                  </p>
-                </div>
+                <RevealItem key={item.title} direction="up" className="h-full">
+                  <div className="h-full rounded-xl border border-alabaster/14 bg-midnight/60 p-5 space-y-3">
+                    <Icon className="h-5 w-5 text-brass" />
+                    <h3 className="font-serif text-xl font-medium text-alabaster">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-relaxed text-ivory/78 font-light">
+                      {item.detail}
+                    </p>
+                  </div>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* 4. Neighbourhood Proximity & Arrival Convenience */}
-      <section className="bg-sand/60 py-14 sm:py-20 border-b border-obsidian/8">
+      <section className="bg-sand/60 py-14 sm:py-20 border-b border-obsidian/8 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-obsidian/12 shadow-sm">
-              <Image
-                src="/images/puri-golden-beach.png"
-                alt="Puri Golden Beach and Shree Jagannath coastal skyline"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <RevealImage
+              src="/images/puri-golden-beach.png"
+              alt="Puri Golden Beach and Shree Jagannath coastal skyline"
+              fill
+              direction="left"
+              blurDataURL={SAND_BLUR_DATA_URL}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              wrapperClassName="aspect-[16/10] w-full rounded-xl border border-obsidian/12 shadow-sm bg-sand"
+              className="object-cover"
+            />
           </div>
 
-          <div className="lg:col-span-6 space-y-5">
+          <Reveal direction="right" className="lg:col-span-6 space-y-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1.5">
                 Neighbourhood &amp; Transit
@@ -358,63 +371,68 @@ export default function AboutPage() {
                 <span>Directions &amp; Contact</span>
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 5. Guest Voices & Stay Policies */}
-      <section className="bg-ivory py-14 sm:py-20">
+      <section className="bg-ivory py-14 sm:py-20 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-12">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1.5">
-              Hospitality Notes
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-obsidian mb-6">
-              Voices from Recent Stays
-            </h2>
+            <Reveal direction="left">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1.5">
+                Hospitality Notes
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-obsidian mb-6">
+                Voices from Recent Stays
+              </h2>
+            </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <RevealGroup stagger={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {GUEST_VOICES.map((voice) => (
-                <blockquote
-                  key={voice.id}
-                  className="rounded-xl bg-alabaster p-6 border border-obsidian/10 shadow-sm flex flex-col justify-between gap-4"
-                >
-                  <p className="font-serif text-lg leading-relaxed text-obsidian italic">
-                    &ldquo;{voice.quote}&rdquo;
-                  </p>
-                  <footer className="border-t border-obsidian/10 pt-3">
-                    <p className="text-sm font-semibold text-obsidian">
-                      {voice.guest}
+                <RevealItem key={voice.id} direction="up" className="h-full">
+                  <blockquote className="h-full rounded-xl bg-alabaster p-6 border border-obsidian/10 shadow-sm flex flex-col justify-between gap-4">
+                    <p className="font-serif text-lg leading-relaxed text-obsidian italic">
+                      &ldquo;{voice.quote}&rdquo;
                     </p>
-                    <p className="text-xs text-driftwood mt-0.5">
-                      {voice.origin} · {voice.stayNote}
-                    </p>
-                  </footer>
-                </blockquote>
+                    <footer className="border-t border-obsidian/10 pt-3">
+                      <p className="text-sm font-semibold text-obsidian">
+                        {voice.guest}
+                      </p>
+                      <p className="text-xs text-driftwood mt-0.5">
+                        {voice.origin} · {voice.stayNote}
+                      </p>
+                    </footer>
+                  </blockquote>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-driftwood">
-              <HeartHandshake className="h-4 w-4 text-brass" />
-              <span>House Policies at a Glance</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <Reveal direction="right">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-driftwood">
+                <HeartHandshake className="h-4 w-4 text-brass" />
+                <span>House Policies at a Glance</span>
+              </div>
+            </Reveal>
+            <RevealGroup
+              stagger={0.08}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+            >
               {ROOM_POLICIES.map((pol) => (
-                <div
-                  key={pol.label}
-                  className="rounded-xl bg-alabaster p-4 border border-obsidian/10"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">
-                    {pol.label}
-                  </p>
-                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-obsidian leading-snug">
-                    {pol.value}
-                  </p>
-                </div>
+                <RevealItem key={pol.label} direction="up" className="h-full">
+                  <div className="h-full rounded-xl bg-alabaster p-4 border border-obsidian/10">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">
+                      {pol.label}
+                    </p>
+                    <p className="mt-1.5 text-xs sm:text-sm font-medium text-obsidian leading-snug">
+                      {pol.value}
+                    </p>
+                  </div>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </div>
       </section>

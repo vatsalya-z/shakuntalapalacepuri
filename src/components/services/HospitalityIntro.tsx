@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Clock, Landmark, Car, Users } from "lucide-react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const HOSPITALITY_HIGHLIGHTS = [
   {
@@ -28,17 +28,11 @@ const HOSPITALITY_HIGHLIGHTS = [
 
 export function HospitalityIntro() {
   return (
-    <section className="bg-ivory coastal-grain py-16 sm:py-22 border-b border-obsidian/10">
+    <section className="bg-ivory coastal-grain py-16 sm:py-22 border-b border-obsidian/10 overflow-x-clip">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Top Editorial 2-Column Intro */}
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12 border-b border-obsidian/10"
-        >
-          <div className="lg:col-span-6 space-y-3">
+        {/* Top Editorial 2-Column Intro (left / right alternating) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12 border-b border-obsidian/10">
+          <Reveal direction="left" className="lg:col-span-6 space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta">
               Our Hospitality Promise
             </p>
@@ -47,50 +41,44 @@ export function HospitalityIntro() {
               <br />
               Under One Coastal Roof.
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
+          <Reveal direction="right" className="lg:col-span-6">
             <p className="text-sm sm:text-base md:text-[17px] leading-relaxed text-umber font-light max-w-xl">
               At Shakuntala Palace on Gopal Ballabh Road, we care for every
               practical detail of your Puri visit — from an unhurried early-train
               welcome and elevator-accessible rooms to Shree Jagannath darshan
               timings and coastal excursions across Odisha.
             </p>
-          </div>
-        </motion.div>
+          </Reveal>
+        </div>
 
-        {/* 4 Spacious Highlights (Editorial Band, No Boxy Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 sm:pt-12">
-          {HOSPITALITY_HIGHLIGHTS.map((item, idx) => {
+        {/* 4 Spacious Highlights (staggered 0.08s) */}
+        <RevealGroup
+          stagger={0.08}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 sm:pt-12"
+        >
+          {HOSPITALITY_HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
-                key={item.title}
-                initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex items-start gap-4"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand/80 border border-brass/35 text-terracotta">
-                  <Icon className="h-5 w-5 stroke-[1.6]" />
+              <RevealItem key={item.title} direction="up">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand/80 border border-brass/35 text-terracotta">
+                    <Icon className="h-5 w-5 stroke-[1.6]" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-serif text-xl font-medium text-obsidian leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-relaxed text-umber font-light">
+                      {item.detail}
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl font-medium text-obsidian leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm leading-relaxed text-umber font-light">
-                    {item.detail}
-                  </p>
-                </div>
-              </motion.div>
+              </RevealItem>
             );
           })}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   );

@@ -3,19 +3,23 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BookOpen, Clock, Sparkles } from "lucide-react";
 import {
   BLOG_CATEGORIES,
   BLOG_POSTS,
   type BlogCategory,
 } from "@/lib/blog-data";
+import { MIDNIGHT_BLUR_DATA_URL, SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HeroParallax } from "@/components/motion/HeroParallax";
+import { Reveal } from "@/components/motion/Reveal";
 import { HotelCtaBanner } from "@/components/layout/HotelCtaBanner";
 
 type FilterValue = "All Stories" | BlogCategory;
 
 export function BlogClientView() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] =
     useState<FilterValue>("All Stories");
 
@@ -28,22 +32,21 @@ export function BlogClientView() {
 
   return (
     <>
-      {/* Editorial Coastal Dawn Hero: Clean 16:10 Mobile Top Showcase (< md), Full Bleed Gradient-Free Desktop (md+) */}
+      {/* Editorial Coastal Dawn Hero */}
       <section className="relative w-full flex flex-col md:flex-row md:items-end md:min-h-[72svh] lg:min-h-[76svh] bg-midnight text-alabaster md:pt-36 md:pb-16 lg:pb-20 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden"
-        >
+        <HeroParallax className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden">
           <Image
             src="/images/blog/hero-blog-puri-dawn.jpg"
             alt="Puri Golden Beach dawn shoreline with traditional boat and Shree Jagannath coastal temple spires"
             fill
             priority
+            placeholder="blur"
+            blurDataURL={MIDNIGHT_BLUR_DATA_URL}
             unoptimized
             sizes="100vw"
             className="object-cover object-center"
           />
-        </div>
+        </HeroParallax>
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-5 pb-12 sm:pt-6 sm:pb-14 md:py-0">
           <div className="flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-ivory/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] mb-2.5 sm:mb-3">
@@ -79,22 +82,25 @@ export function BlogClientView() {
       </section>
 
       {/* Featured Lead Story + Filterable Article Grid */}
-      <section className="bg-ivory coastal-grain py-14 sm:py-22">
+      <section className="bg-ivory coastal-grain py-14 sm:py-22 overflow-x-clip">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-14">
           {/* Featured Lead Story Card */}
-          <article className="group rounded-[2rem] bg-alabaster overflow-hidden hairline-border shadow-[0_24px_60px_-24px_rgba(27,23,20,0.2)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <Link
-              href={`/blog/${leadPost.slug}`}
-              className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[280px] overflow-hidden block"
-            >
-              <Image
-                src={leadPost.coverImage}
-                alt={leadPost.coverAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
+          <Reveal direction="up">
+            <article className="group rounded-[2rem] bg-alabaster overflow-hidden hairline-border shadow-[0_24px_60px_-24px_rgba(27,23,20,0.2)] hover:shadow-[0_28px_68px_-22px_rgba(16,45,47,0.26)] transition-shadow duration-500 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <Link
+                href={`/blog/${leadPost.slug}`}
+                className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[280px] overflow-hidden block bg-sand"
+              >
+                <Image
+                  src={leadPost.coverImage}
+                  alt={leadPost.coverAlt}
+                  fill
+                  priority
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
               <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-brass px-3.5 py-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-obsidian shadow">
                 <Sparkles className="h-3 w-3" />
                 Featured Guide
@@ -136,7 +142,8 @@ export function BlogClientView() {
                 </Link>
               </div>
             </div>
-          </article>
+            </article>
+          </Reveal>
 
           {/* Category Filter Pills */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-obsidian/10">
@@ -183,24 +190,38 @@ export function BlogClientView() {
             </span>
           </div>
 
-          {/* Editorial 3-Column Magazine Grid */}
+          {/* Editorial 3-Column Magazine Grid (staggered) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredPosts.map((post) => (
-              <article
+            {filteredPosts.map((post, idx) => (
+              <motion.article
                 key={post.slug}
-                className="group rounded-3xl bg-alabaster overflow-hidden hairline-border shadow-[0_16px_44px_-18px_rgba(27,23,20,0.16)] hover:shadow-[0_24px_56px_-18px_rgba(27,23,20,0.24)] transition-shadow flex flex-col justify-between"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 22, scale: 0.97 }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.5,
+                  delay: prefersReducedMotion ? 0 : (idx % 3) * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group rounded-3xl bg-alabaster overflow-hidden hairline-border shadow-[0_16px_44px_-18px_rgba(27,23,20,0.16)] hover:shadow-[0_24px_56px_-18px_rgba(27,23,20,0.26)] transition-shadow duration-500 flex flex-col justify-between will-change-[transform,opacity]"
               >
                 <div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden"
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-sand"
                   >
                     <Image
                       src={post.coverImage}
                       alt={post.coverAlt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={SAND_BLUR_DATA_URL}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                     />
                     <span className="absolute top-3.5 left-3.5 rounded-full bg-obsidian/80 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-sand">
                       {post.category}
@@ -241,7 +262,7 @@ export function BlogClientView() {
                     Suggested Room →
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>

@@ -4,6 +4,7 @@ import { ArrowRight, PhoneCall } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
 import { useBooking } from "@/components/booking/BookingContext";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function ServicesConciergeCta() {
   const { openBooking } = useBooking();
@@ -14,7 +15,8 @@ export function ServicesConciergeCta() {
   return (
     <section className="bg-sand/65 pb-12 sm:pb-16">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="rounded-2xl bg-midnight text-alabaster px-6 sm:px-10 py-7 sm:py-8 shadow-[0_20px_48px_-22px_rgba(16,45,47,0.5)] border border-alabaster/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <Reveal direction="zoom">
+          <div className="rounded-2xl bg-midnight text-alabaster px-6 sm:px-10 py-7 sm:py-8 shadow-[0_20px_48px_-22px_rgba(16,45,47,0.5)] border border-alabaster/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <h2 className="font-serif text-[clamp(1.65rem,2.8vw,2.35rem)] font-medium leading-[1.12] text-alabaster shrink-0">
             Let Us Make Your Puri Stay Effortless.
           </h2>
@@ -53,6 +55,7 @@ export function ServicesConciergeCta() {
             </a>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

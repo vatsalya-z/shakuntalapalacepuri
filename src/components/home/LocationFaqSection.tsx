@@ -12,6 +12,7 @@ import {
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { FAQS, GUEST_VOICES, HOTEL_BRAND } from "@/lib/hotel-data";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 export function LocationFaqSection() {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
@@ -19,46 +20,53 @@ export function LocationFaqSection() {
   return (
     <section
       id="location"
-      className="relative bg-ivory py-16 sm:py-20 lg:py-24 border-t border-obsidian/8"
+      className="relative bg-ivory py-16 sm:py-20 lg:py-24 border-t border-obsidian/8 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 space-y-16">
         {/* Verified Guest Voices */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta mb-2">
-            Guest Perspectives
-          </p>
-          <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] text-obsidian mb-8">
-            <EditorialReveal>
-              Remembered for quiet mornings &amp; warm hospitality
-            </EditorialReveal>
-          </h2>
+          <Reveal direction="right">
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta mb-2">
+              Guest Perspectives
+            </p>
+            <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] text-obsidian mb-8">
+              <EditorialReveal>
+                Remembered for quiet mornings &amp; warm hospitality
+              </EditorialReveal>
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <RevealGroup
+            stagger={0.1}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
             {GUEST_VOICES.map((voice) => (
-              <blockquote
-                key={voice.id}
-                className="h-full rounded-xl bg-alabaster p-6 border border-obsidian/10 shadow-sm flex flex-col justify-between gap-5"
-              >
-                <p className="font-serif text-lg sm:text-xl leading-relaxed text-obsidian italic">
-                  &ldquo;{voice.quote}&rdquo;
-                </p>
-                <footer className="border-t border-obsidian/10 pt-3.5">
-                  <p className="text-sm font-semibold text-obsidian">
-                    {voice.guest}
+              <RevealItem key={voice.id} direction="up" className="h-full">
+                <blockquote className="h-full rounded-xl bg-alabaster p-6 border border-obsidian/10 shadow-sm flex flex-col justify-between gap-5">
+                  <p className="font-serif text-lg sm:text-xl leading-relaxed text-obsidian italic">
+                    &ldquo;{voice.quote}&rdquo;
                   </p>
-                  <p className="text-xs text-driftwood mt-0.5">
-                    {voice.origin} · {voice.stayNote}
-                  </p>
-                </footer>
-              </blockquote>
+                  <footer className="border-t border-obsidian/10 pt-3.5">
+                    <p className="text-sm font-semibold text-obsidian">
+                      {voice.guest}
+                    </p>
+                    <p className="text-xs text-driftwood mt-0.5">
+                      {voice.origin} · {voice.stayNote}
+                    </p>
+                  </footer>
+                </blockquote>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
 
-        {/* Location Map + FAQ */}
+        {/* Location Map + FAQ (alternating left & right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Map & Address Card */}
-          <div className="lg:col-span-6 rounded-xl bg-alabaster p-6 sm:p-7 border border-obsidian/10 shadow-sm space-y-5">
+          {/* Map & Address Card (direction: left -> right) */}
+          <Reveal
+            direction="left"
+            className="lg:col-span-6 rounded-xl bg-alabaster p-6 sm:p-7 border border-obsidian/10 shadow-sm space-y-5"
+          >
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta">
                 Location &amp; Arrival
@@ -127,10 +135,10 @@ export function LocationFaqSection() {
                 WhatsApp
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: FAQ Accordion */}
-          <div className="lg:col-span-6 space-y-4">
+          {/* Right: FAQ Accordion (direction: right -> left) */}
+          <Reveal direction="right" className="lg:col-span-6 space-y-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-driftwood">
                 Helpful Information
@@ -205,7 +213,7 @@ export function LocationFaqSection() {
                 <ArrowRight className="h-3.5 w-3.5 text-brass" />
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { type SuiteCategory } from "@/lib/hotel-data";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { useBooking } from "@/components/booking/BookingContext";
 
 export interface RoomLightboxPhoto {
@@ -89,8 +90,10 @@ export function RoomShowcaseCard({
                   src={activePhoto.src}
                   alt={activePhoto.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </motion.div>
             </AnimatePresence>
@@ -127,6 +130,8 @@ export function RoomShowcaseCard({
                   src={photo.src}
                   alt={photo.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={SAND_BLUR_DATA_URL}
                   sizes="(max-width: 1024px) 22vw, 10vw"
                   className="object-cover"
                 />

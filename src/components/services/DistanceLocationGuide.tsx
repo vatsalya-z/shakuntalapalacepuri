@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Waves,
   Umbrella,
@@ -16,6 +14,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealImage } from "@/components/motion/RevealImage";
 
 const DISTANCE_ICONS: LucideIcon[] = [
   Waves,
@@ -30,18 +31,12 @@ const DISTANCE_ICONS: LucideIcon[] = [
 
 export function DistanceLocationGuide() {
   return (
-    <section className="bg-sand/65 py-14 sm:py-20 border-t border-obsidian/10">
+    <section className="bg-sand/65 py-14 sm:py-20 border-t border-obsidian/10 overflow-x-clip">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* 3-Column Editorial Row Matching Reference Mockup */}
+        {/* 3-Column Editorial Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column: Title + Maps CTA */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-3 space-y-4"
-          >
+          {/* Left Column: Title + Maps CTA (direction: left -> right) */}
+          <Reveal direction="left" className="lg:col-span-3 space-y-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-terracotta">
               Distance &amp; Location Guide
             </p>
@@ -63,14 +58,12 @@ export function DistanceLocationGuide() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Center Column: Clean 8-Row Editorial Card */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          <Reveal
+            direction="up"
+            delay={0.08}
             className="lg:col-span-5 rounded-2xl bg-alabaster/95 hairline-border divide-y divide-obsidian/10 shadow-[0_14px_34px_-22px_rgba(16,45,47,0.18)] overflow-hidden"
           >
             {HOTEL_BRAND.distances.map((item, idx) => {
@@ -105,26 +98,22 @@ export function DistanceLocationGuide() {
                 </a>
               );
             })}
-          </motion.div>
+          </Reveal>
 
-          {/* Right Column: Shakuntala Palace Front Building Photo */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4"
-          >
-            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.28)]">
-              <Image
-                src="/images/hotel-facade-front-hd.jpg"
-                alt="Hotel Shakuntala Palace front symmetrical facade on Gopal Ballabh Road, Puri"
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover object-[48.5%_center]"
-              />
-            </div>
-          </motion.div>
+          {/* Right Column: Shakuntala Palace Front Building Photo (direction: right -> left) */}
+          <div className="lg:col-span-4">
+            <RevealImage
+              src="/images/hotel-facade-front-hd.jpg"
+              alt="Hotel Shakuntala Palace front symmetrical facade on Gopal Ballabh Road, Puri"
+              fill
+              direction="right"
+              delay={0.12}
+              blurDataURL={SAND_BLUR_DATA_URL}
+              sizes="(max-width: 1024px) 100vw, 33vw"
+              wrapperClassName="aspect-[16/11] w-full rounded-2xl border border-obsidian/12 shadow-[0_20px_48px_-20px_rgba(16,45,47,0.28)] bg-sand"
+              className="object-cover object-[48.5%_center]"
+            />
+          </div>
         </div>
       </div>
     </section>

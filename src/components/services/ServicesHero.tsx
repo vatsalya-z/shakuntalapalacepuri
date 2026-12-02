@@ -1,67 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HOTEL_BRAND } from "@/lib/hotel-data";
-
-gsap.registerPlugin(ScrollTrigger);
+import { MIDNIGHT_BLUR_DATA_URL } from "@/lib/blur-placeholder";
+import { HeroParallax } from "@/components/motion/HeroParallax";
+import { EditorialReveal } from "@/components/motion/EditorialReveal";
 
 export function ServicesHero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || !heroRef.current || !bgRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        bgRef.current,
-        { scale: 1.04 },
-        {
-          scale: 1,
-          duration: 1.3,
-          ease: "power2.out",
-        }
-      );
-
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current.children,
-          { y: 12 },
-          {
-            y: 0,
-            duration: 0.65,
-            stagger: 0.08,
-            ease: "power3.out",
-          }
-        );
-      }
-
-      if (window.innerWidth >= 768) {
-        gsap.to(bgRef.current, {
-          yPercent: 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
+  const prefersReducedMotion = useReducedMotion();
 
   const conciergeWaUrl = `${HOTEL_BRAND.contact.whatsappUrl}?text=${encodeURIComponent(
     "Namaste Shakuntala Palace Puri! I would like to enquire about your guest services, temple guidance, and transfers."
@@ -69,25 +19,23 @@ export function ServicesHero() {
 
   const handleScrollToServices = () => {
     const section = document.getElementById("services-collection");
-    section?.scrollIntoView({ behavior: "smooth" });
+    section?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
   return (
-    <section
-      ref={heroRef}
-      className="relative w-full overflow-hidden flex flex-col md:flex-row md:items-center md:min-h-[80svh] lg:min-h-[82svh] bg-midnight text-alabaster"
-    >
-      {/* Background Reception Image: Clean 16:10 Mobile Reception Showcase (< md), Full Bleed Desktop Backdrop (md+) */}
-      <div
-        ref={bgRef}
-        className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 will-change-transform overflow-hidden"
-      >
+    <section className="relative w-full overflow-hidden flex flex-col md:flex-row md:items-center md:min-h-[80svh] lg:min-h-[82svh] bg-midnight text-alabaster">
+      {/* Background Reception Image with Framer Motion Parallax + Blur Placeholder */}
+      <HeroParallax className="relative mt-16 aspect-[16/10] w-full shrink-0 md:mt-0 md:aspect-auto md:absolute md:inset-0 pointer-events-none overflow-hidden">
         <div className="relative w-full h-full animate-cinematic-zoom">
           <Image
             src="/images/services/hero-reception-hd.jpg"
             alt="Warm teak reception desk and welcoming lobby at Hotel Shakuntala Palace, Puri"
             fill
             priority
+            placeholder="blur"
+            blurDataURL={MIDNIGHT_BLUR_DATA_URL}
             quality={98}
             sizes="100vw"
             className="object-cover object-center md:object-[55%_center]"
@@ -99,11 +47,16 @@ export function ServicesHero() {
           aria-hidden="true"
           className="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-midnight via-midnight/45 to-transparent pointer-events-none z-[1]"
         />
-      </div>
+      </HeroParallax>
 
       {/* Hero Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-3 pb-12 sm:pt-4 sm:pb-16 md:pt-32 md:pb-20">
-        <div ref={contentRef} className="max-w-lg space-y-3 sm:space-y-4">
+        <motion.div
+          initial={false}
+          animate={prefersReducedMotion ? { y: 0 } : { y: [10, 0] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-lg space-y-3 sm:space-y-4"
+        >
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -118,9 +71,10 @@ export function ServicesHero() {
 
           {/* Editorial Serif Headline */}
           <h1 className="font-serif text-[clamp(1.95rem,3.5vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.015em] text-alabaster drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
-            Thoughtful Services,
-            <br />
-            <span className="italic font-normal text-sand">Seamless Stays</span>
+            <EditorialReveal immediate>Thoughtful Services,</EditorialReveal>
+            <EditorialReveal immediate delay={0.1}>
+              <span className="italic font-normal text-sand">Seamless Stays</span>
+            </EditorialReveal>
           </h1>
 
           {/* Supporting Text */}
@@ -129,7 +83,7 @@ export function ServicesHero() {
             convenient station or airport transfers.
           </p>
 
-          {/* Primary Pill CTAs Matching Reference */}
+          {/* Primary Pill CTAs */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1 sm:pt-2">
             <a
               href={conciergeWaUrl}
@@ -150,7 +104,7 @@ export function ServicesHero() {
               <ArrowRight className="h-4 w-4 text-terracotta" />
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

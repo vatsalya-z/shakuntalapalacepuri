@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GMB_CATEGORY_COUNTS } from "@/lib/gmb-gallery-manifest";
+import { SAND_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { ImageGallery } from "@/components/gallery/ImageGallery";
 
 const GALLERY_STRIP = [
   {
@@ -73,11 +76,14 @@ export function HomeGalleryPreview() {
     <>
       <section
         id="gallery-preview"
-        className="relative bg-ivory py-14 sm:py-20 border-b border-obsidian/8"
+        className="relative bg-ivory py-14 sm:py-20 border-b border-obsidian/8 overflow-x-clip"
       >
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          {/* Header (alternate direction: right -> left) */}
+          <Reveal
+            direction="right"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+          >
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terracotta mb-1.5">
                 {TOTAL_GMB_PHOTOS} Real Property Photos
@@ -94,38 +100,13 @@ export function HomeGalleryPreview() {
               <span>View Full Gallery</span>
               <ArrowRight className="h-4 w-4 text-brass" />
             </Link>
-          </div>
+          </Reveal>
 
-          {/* Clean 4-Column Photo Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            {GALLERY_STRIP.map((item, idx) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                aria-label={`Inspect ${item.title}`}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-obsidian/10 bg-sand text-left shadow-sm"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/15 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300"
-                />
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1.5 text-alabaster opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-[11px] sm:text-xs font-medium truncate">
-                    {item.title}
-                  </span>
-                  <Expand className="h-3.5 w-3.5 text-brass shrink-0" />
-                </div>
-              </button>
-            ))}
-          </div>
+          {/* Clean 4-Column Staggered Photo Strip */}
+          <ImageGallery
+            items={GALLERY_STRIP}
+            onSelect={(idx) => setLightboxIdx(idx)}
+          />
         </div>
       </section>
 
@@ -167,6 +148,8 @@ export function HomeGalleryPreview() {
                 src={activePhoto.src}
                 alt={activePhoto.alt}
                 fill
+                placeholder="blur"
+                blurDataURL={SAND_BLUR_DATA_URL}
                 sizes="95vw"
                 className="object-contain"
               />

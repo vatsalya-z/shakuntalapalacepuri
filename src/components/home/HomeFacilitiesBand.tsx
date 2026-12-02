@@ -10,6 +10,7 @@ import {
   ArrowUpDown,
   ArrowRight,
 } from "lucide-react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const FACILITIES = [
   { icon: Wifi, label: "Free Wi-Fi" },
@@ -24,12 +25,12 @@ export function HomeFacilitiesBand() {
   return (
     <section
       id="facilities"
-      className="relative bg-deep-sea text-alabaster py-12 sm:py-16 border-b border-alabaster/10"
+      className="relative bg-deep-sea text-alabaster py-12 sm:py-16 border-b border-alabaster/10 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Copy */}
-          <div className="lg:col-span-4 space-y-2.5">
+          {/* Left Copy (alternate direction: left -> right) */}
+          <Reveal direction="left" className="lg:col-span-4 space-y-2.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass">
               Essential Comforts
             </p>
@@ -49,25 +50,27 @@ export function HomeFacilitiesBand() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right 6 Facility Boxes */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {/* Right 6 Facility Boxes (staggered 0.08s) */}
+          <RevealGroup
+            stagger={0.08}
+            className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+          >
             {FACILITIES.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-alabaster/15 bg-midnight/60 p-4 flex flex-col items-center justify-center text-center gap-2.5 hover:border-brass/50 transition-colors"
-                >
-                  <Icon className="h-5 w-5 text-brass" />
-                  <span className="text-xs font-medium text-ivory/90 leading-snug">
-                    {item.label}
-                  </span>
-                </div>
+                <RevealItem key={item.label} direction="up" className="h-full">
+                  <div className="h-full rounded-xl border border-alabaster/15 bg-midnight/60 p-4 flex flex-col items-center justify-center text-center gap-2.5 hover:border-brass/50 transition-colors">
+                    <Icon className="h-5 w-5 text-brass" />
+                    <span className="text-xs font-medium text-ivory/90 leading-snug">
+                      {item.label}
+                    </span>
+                  </div>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealGroup>
         </div>
       </div>
     </section>

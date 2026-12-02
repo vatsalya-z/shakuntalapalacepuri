@@ -11,11 +11,13 @@ import {
 import { HotelJsonLd } from "@/components/seo/HotelJsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Preloader } from "@/components/motion/Preloader";
 import { BookingProvider } from "@/components/booking/BookingContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { GlobalFloatingCta } from "@/components/layout/GlobalFloatingCta";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { DesktopFloatingBookingBar } from "@/components/booking/BookingWidget";
 import { BookingBottomSheet } from "@/components/booking/BookingBottomSheet";
 
@@ -119,9 +121,16 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
+      suppressHydrationWarning
       className={`${lora.variable} ${plusJakarta.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(sessionStorage.getItem("sp_preloader_seen")==="1"){document.documentElement.dataset.preloaded="1"}}catch(e){}',
+          }}
+        />
         <link
           rel="alternate"
           type="text/plain"
@@ -139,6 +148,7 @@ export default function RootLayout({
         <HotelJsonLd />
         <GoogleAnalytics />
         <MotionProvider>
+          <Preloader />
           <BookingProvider>
             <Navbar />
             <main id="main-content">{children}</main>
@@ -146,6 +156,7 @@ export default function RootLayout({
             <MobileBottomNav />
             <DesktopFloatingBookingBar />
             <GlobalFloatingCta />
+            <BackToTop />
             <BookingBottomSheet />
           </BookingProvider>
         </MotionProvider>

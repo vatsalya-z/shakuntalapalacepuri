@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import type { FaqItem } from "@/lib/hotel-data";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface AnswerFirstFaqProps {
   eyebrow: string;
@@ -29,13 +30,13 @@ export function AnswerFirstFaq({
 
   return (
     <section
-      className={`py-14 sm:py-18 border-t border-obsidian/10 ${
+      className={`py-14 sm:py-18 border-t border-obsidian/10 overflow-x-clip ${
         background === "sand" ? "bg-sand/50" : "bg-ivory coastal-grain"
       }`}
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-4 space-y-3">
+          <Reveal direction="left" className="lg:col-span-4 space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta">
               {eyebrow}
             </p>
@@ -58,9 +59,9 @@ export function AnswerFirstFaq({
                 </Link>
               </div>
             )}
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-8 space-y-2.5">
+          <Reveal direction="right" className="lg:col-span-8 space-y-2.5">
             {faqs.map((faq) => {
               const isOpen = openId === faq.id;
               return (
@@ -102,7 +103,7 @@ export function AnswerFirstFaq({
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

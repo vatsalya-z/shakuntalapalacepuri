@@ -1,24 +1,49 @@
 "use client";
 
-import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
-import type { ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  type ReactNode,
+} from "react";
+import { MotionConfig } from "framer-motion";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
+interface PreloaderContextValue {
+  /** True once the first-visit Preloader has finished fading out (or was skipped on repeat visits) */
+  isPreloaderDone: boolean;
+  markPreloaderDone: () => void;
+}
+
+const PreloaderContext = createContext<PreloaderContextValue>({
+  isPreloaderDone: false,
+  markPreloaderDone: () => {},
+});
+
+export function usePreloader() {
+  return useContext(PreloaderContext);
+}
+
+/**
+ * Global Framer Motion wrapper with user reduced-motion preference,
+ * top ScrollProgress indicator, and Preloader completion coordination.
+ */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  const [isPreloaderDone, setIsPreloaderDone] = useState(false);
+
+  const markPreloaderDone = useCallback(() => {
+    setIsPreloaderDone(true);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-brass"
-        style={{ scaleX }}
-      />
-      {children}
+      <PreloaderContext.Provider
+        value={{ isPreloaderDone, markPreloaderDone }}
+      >
+        <ScrollProgress />
+        {children}
+      </PreloaderContext.Provider>
     </MotionConfig>
   );
 }
