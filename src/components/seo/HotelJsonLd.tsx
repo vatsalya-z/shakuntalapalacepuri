@@ -93,6 +93,13 @@ export function HotelJsonLd() {
             "@type": "BedDetails",
             typeOfBed: suite.bedConfig,
           },
+          offers: {
+            "@type": "Offer",
+            price: suite.directRateFrom,
+            priceCurrency: "INR",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}/rooms#${suite.id}`,
+          },
           image: `${SITE_URL}${suite.image}`,
         })),
       },

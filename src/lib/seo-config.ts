@@ -42,6 +42,8 @@ export const ROOMS_METADATA = {
     "4 bed family suite near Puri sea beach",
     "triple room hotel Swargadwar Puri",
     "hotel rooms near Jagannath Temple Puri",
+    "deluxe room in Puri near Golden Beach",
+    "super deluxe room Swargadwar Puri",
     "Shakuntala Palace room tariff",
   ],
 };
@@ -192,7 +194,7 @@ export const LIVE_SITEMAP_ROUTES: Array<{
 }> = [
   {
     path: "/",
-    lastModified: "2026-11-30",
+    lastModified: "2026-12-04",
     changeFrequency: "weekly",
     priority: 1.0,
     images: [
@@ -205,7 +207,7 @@ export const LIVE_SITEMAP_ROUTES: Array<{
   },
   {
     path: "/rooms",
-    lastModified: "2026-11-28",
+    lastModified: "2026-12-04",
     changeFrequency: "weekly",
     priority: 0.95,
     images: [
@@ -215,6 +217,8 @@ export const LIVE_SITEMAP_ROUTES: Array<{
       `${SITE_URL}/images/rooms/room-01.jpg`,
       `${SITE_URL}/images/rooms/room-04.jpg`,
       `${SITE_URL}/images/rooms/room-15.jpg`,
+      `${SITE_URL}/images/rooms/deluxe-room-main.jpg`,
+      `${SITE_URL}/images/rooms/super-deluxe-main.jpg`,
     ],
   },
   {

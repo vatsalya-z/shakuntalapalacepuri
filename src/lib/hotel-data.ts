@@ -923,7 +923,7 @@ export const ROOMS_FAQS: FaqItem[] = [
     id: "rooms-sea-view",
     question: "Which room categories at Shakuntala Palace have sea-view or private balconies?",
     answer:
-      "Five of our six categories—Partial Sea-View Balcony Room, Coastal Deluxe King Room, Kalinga Heritage Balcony Double, Executive Cove-Lit King Room, and Grand Four-Bed Palace Family Suite—feature private attached balconies or balcony access. Guests in upper-floor Partial Sea-View Balcony Rooms also enjoy a coastal glimpse toward Golden Beach.",
+      "Six of our eight categories—Partial Sea-View Balcony Room, Coastal Deluxe King Room, Kalinga Heritage Balcony Double, Executive Cove-Lit King Room, Grand Four-Bed Palace Family Suite, and Super Deluxe Room—feature private attached balconies or balcony access. Guests in upper-floor Partial Sea-View Balcony Rooms also enjoy a coastal glimpse toward Golden Beach.",
   },
   {
     id: "rooms-family-beds",
