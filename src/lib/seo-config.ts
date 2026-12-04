@@ -6,7 +6,8 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const GSC_VERIFICATION_TOKEN =
-  process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || "";
+  process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() ||
+  "CwPgKFhD5L0o2PLaAXC8QeMPbQazDaNOw5fGn15zktA";
 export const BING_VERIFICATION_TOKEN =
   process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() || "";
 
