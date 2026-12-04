@@ -307,14 +307,14 @@ export function SuitesSection() {
 
         <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-obsidian/10">
           <p className="text-xs sm:text-sm text-umber leading-relaxed">
-            Explore all 6 room categories—including Sea-View Verandahs and
+            Explore all 8 room categories—including Sea-View Verandahs and
             4-Bed Family Palace Suites—with unedited room photos.
           </p>
           <Link
             href="/rooms"
             className="native-tap self-start sm:self-auto inline-flex items-center gap-2 rounded-lg bg-deep-sea hover:bg-midnight px-5 py-2.5 text-xs font-semibold tracking-wide text-alabaster transition-colors shrink-0"
           >
-            <span>Inspect All 6 Rooms</span>
+            <span>Inspect All 8 Rooms</span>
             <ArrowRight className="h-3.5 w-3.5 text-brass" />
           </Link>
         </div>

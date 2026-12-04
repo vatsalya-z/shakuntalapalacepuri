@@ -18,19 +18,21 @@
 ## Core Website Pages
 - [Home](https://shakuntalapalacepuri.co.in/): Architectural overview, Swargadwar sanctuary introduction, featured rooms, Puri coastal stories, location map, FAQs, and direct booking dock.
 - [About Us](https://shakuntalapalacepuri.co.in/about): Property heritage on Gopal Ballabh Road, hospitality pillars, guest voices, and house policies.
-- [Rooms & Suites](https://shakuntalapalacepuri.co.in/rooms): Complete 6-category room catalog with floor sizes, real room photography, comparison matrix, direct rates, and room FAQs.
+- [Rooms & Suites](https://shakuntalapalacepuri.co.in/rooms): Complete 8-category room catalog with floor sizes, real room photography, comparison matrix, direct rates, and room FAQs.
 - [Hotel Services & Concierge](https://shakuntalapalacepuri.co.in/services): 8 guest & concierge services (24/7 front desk, temple darshan guidance, station/airport transfers, Konark/Chilika tours, elevator access, parking & Wi-Fi, room service, group stays) plus attraction distance guide.
 - [Photo Gallery](https://shakuntalapalacepuri.co.in/gallery): Verified Google Business Profile visual archive spanning rooms, exterior facade, dining, and Puri beach surroundings.
 - [The Puri Journal (Blog)](https://shakuntalapalacepuri.co.in/blog): Travel guides covering Shree Jagannath darshan windows, Golden Beach walks, Konark-Chilika itinerary, family hotel checklist, Odia satvik food, and arrival routes.
 - [Contact & Directions](https://shakuntalapalacepuri.co.in/contact): Direct WhatsApp dispatch form, reservations phone numbers, embedded Google Map, and rail/air/highway directions.
 
-## Verified Room Categories (6 Types)
+## Verified Room Categories (8 Types)
 1. **Partial Sea-View Balcony Room** — 280 sq.ft · 1 King Bed · Max 3 guests · Private Sea-View Balcony · Direct rates from ₹3,400/night
 2. **Coastal Deluxe King Room** — 300 sq.ft · 1 Plush King Bed + Loveseat · Max 3 guests · Sliding Glass Balcony · Direct rates from ₹3,600/night
 3. **Kalinga Heritage Balcony Double** — 310 sq.ft · 1 Queen/King Bed + Sofa Nook · Max 3 guests · Draped Sit-Out Balcony · Direct rates from ₹3,800/night
 4. **Executive Cove-Lit King Room** — 325 sq.ft · 1 Upholstered King Bed · Max 3 guests · Balcony Access · Direct rates from ₹4,200/night
 5. **Teak Ceiling Triple Family Room** — 370 sq.ft · 1 King Bed + 1 Separate Single Bed · Max 4 guests · Sunlit Window · Direct rates from ₹4,600/night
 6. **Grand Four-Bed Palace Family Suite** — 460 sq.ft · 2 Full Double Beds + Lounge · Max 5 guests · Wide Glass Balcony Terrace · Direct rates from ₹5,800/night
+7. **Deluxe Room** — 240 sq.ft · 1 Queen Double Bed · Max 2 guests · Sunlit Window · Direct rates from ₹1,850/night
+8. **Super Deluxe Room** — 290 sq.ft · 1 King Bed + Lounge Sofa · Max 3 guests · Private Sliding Balcony · Direct rates from ₹2,500/night
 
 ## Puri Travel Journal Guides
 - [Shree Jagannath Temple Darshan Guide](https://shakuntalapalacepuri.co.in/blog/shree-jagannath-temple-darshan-guide-from-swargadwar)
@@ -41,6 +43,6 @@
 - [How to Reach Shakuntala Palace from Station & Airport](https://shakuntalapalacepuri.co.in/blog/reaching-shakuntala-palace-puri-railway-station-airport)
 
 ## Machine-Readable Discovery Resources
-- [Comprehensive Knowledge Dossier (llms-full.txt)](https://shakuntalapalacepuri.co.in/llms-full.txt): Detailed specifications across all 6 room categories, 8 hotel services, verified proximity distances, arrival routes, and traveler FAQs.
+- [Comprehensive Knowledge Dossier (llms-full.txt)](https://shakuntalapalacepuri.co.in/llms-full.txt): Detailed specifications across all 8 room categories, 8 hotel services, verified proximity distances, arrival routes, and traveler FAQs.
 - [XML Sitemap](https://shakuntalapalacepuri.co.in/sitemap.xml): Dynamic canonical sitemap including all pages, blog posts, and key hotel imagery.
 - [Google Maps Profile](https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7): Verified location pin (19.7960613° N, 85.8235287° E).

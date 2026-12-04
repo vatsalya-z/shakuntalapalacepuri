@@ -534,7 +534,7 @@ export function RoomsClientView() {
       <HotelCtaBanner
         eyebrow="Custom Family Arrangements?"
         title="Ask for adjacent balcony rooms or group tariffs in Puri."
-        whatsappText="Namaste Shakuntala Palace Puri! I am looking at your 6 Room Categories and would like to reserve rooms for my upcoming Puri trip."
+        whatsappText="Namaste Shakuntala Palace Puri! I am looking at your 8 Room Categories and would like to reserve rooms for my upcoming Puri trip."
       />
 
       {/* 7. Room-Aware Fullscreen Lightbox Modal */}

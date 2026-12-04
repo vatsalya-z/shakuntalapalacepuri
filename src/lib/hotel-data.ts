@@ -137,7 +137,7 @@ export const HOTEL_BRAND = {
     checkOut: "10:00 AM IST",
     checkInSchema: "12:00",
     checkOutSchema: "10:00",
-    priceRange: "₹3,200 – ₹6,400",
+    priceRange: "₹1,850 – ₹5,800",
   },
   distances: [
     { label: "Puri Sea Beach & Blue Flag Golden Beach", distance: "100 m", time: "2-min walk" },
@@ -554,6 +554,80 @@ export const SUITES: SuiteCategory[] = [
       "Separate 3-seater sofa & armchair lounge with LED TV",
       "Expansive glass balcony flooding the suite with sea light",
       "Priority temple darshan guidance & elevator access",
+    ],
+  },
+  {
+    id: "deluxe-room",
+    number: "07",
+    name: "Deluxe Room",
+    badge: "Direct Value",
+    idealFor: "Couples & Pilgrim Stays",
+    filterTags: ["couples"],
+    tagline: "Comfortable AC double bedroom steps from Swargadwar beach",
+    sizeSqFt: 240,
+    bedConfig: "1 Queen Double Bed",
+    maxOccupancy: 2,
+    balconyNote: "Sunlit Window",
+    directRateFrom: 1850,
+    image: "/images/rooms/deluxe-room-main.jpg",
+    imageAlt:
+      "Deluxe Room at Shakuntala Palace Puri with teak wooden headboard, crisp white queen bed, cushioned loveseat, split AC, and sunlit window",
+    gallery: [
+      {
+        src: "/images/rooms/deluxe-room-main.jpg",
+        alt: "Deluxe Room interior with teak headboard, crisp white queen bed, loveseat sofa, and coastal daylight",
+        caption: "Bright AC Queen Bedroom with Loveseat & Sunlit Window",
+      },
+      {
+        src: "/images/rooms/deluxe-room-detail.jpg",
+        alt: "Deluxe Room interior showing wall-mounted LED TV on teak console, electric kettle tray, and woven bench",
+        caption: "Teak TV Console, Tea Kettle & Sunlit Coastal Window",
+      },
+    ],
+    description:
+      "Our best-value AC double room on Gopal Ballabh Road—thoughtfully designed for pilgrims and couples seeking a clean, quiet coastal base 100 meters from Golden Beach without paying for unused extras.",
+    highlights: [
+      "Crisp white double bedding with cushioned headboard & AC",
+      "Private loveseat sofa, coffee table, and sunlit window",
+      "Attached Western bathroom with 24/7 hot & cold water",
+      "Full elevator access, Wi-Fi & reception assistance",
+    ],
+  },
+  {
+    id: "super-deluxe-room",
+    number: "08",
+    name: "Super Deluxe Room",
+    badge: "Spacious Upgrade",
+    idealFor: "Couples & Small Families",
+    filterTags: ["couples", "sea-balcony"],
+    tagline: "Upgraded king room with cushioned headboard, lounge sofa & sliding balcony",
+    sizeSqFt: 290,
+    bedConfig: "1 King Bed",
+    maxOccupancy: 3,
+    balconyNote: "Private Sliding Balcony",
+    directRateFrom: 2500,
+    image: "/images/rooms/super-deluxe-main.jpg",
+    imageAlt:
+      "Super Deluxe Room at Shakuntala Palace Puri with tufted headboard, king bed, cove ceiling lighting, lounge sofa, and sliding glass balcony",
+    gallery: [
+      {
+        src: "/images/rooms/super-deluxe-main.jpg",
+        alt: "Super Deluxe Room featuring tufted leatherette king headboard, warm cove lighting, Kalinga art, and sliding glass balcony",
+        caption: "Upgraded King Bed, Cove Lighting & Private Balcony",
+      },
+      {
+        src: "/images/rooms/super-deluxe-balcony.jpg",
+        alt: "Super Deluxe Room wide view showing lounge sofa, granite floor, and open coastal balcony with seating",
+        caption: "Wide Sliding Glass Balcony & Coastal Lounge Corner",
+      },
+    ],
+    description:
+      "A generous step up from our standard Deluxe tier—offering an upholstered king bed, dedicated lounge sofa, polished granite flooring, and a private sliding glass balcony welcoming Puri's morning sea breeze.",
+    highlights: [
+      "Upholstered leatherette headboard with king-size double bed",
+      "Private sliding glass balcony with seating chairs",
+      "Dedicated lounge sofa, AC, ceiling fan & wall-mounted TV",
+      "Elevator access, 24/7 hot water & high-speed Wi-Fi",
     ],
   },
 ];

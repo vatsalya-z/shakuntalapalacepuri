@@ -27,7 +27,7 @@ SECTION 1: CANONICAL ENTITY PROFILE (NAP + GEO)
 - **Alternate Email**: hotelshakuntala@gmail.com
 - **Check-In Policy**: 12:00 PM IST (complimentary early bag drop & early arrival assistance on request)
 - **Check-Out Policy**: 10:00 AM IST
-- **Direct Seasonal Tariff Guide**: ₹3,200 – ₹6,400 INR per night (varies by suite tier and peak festival dates)
+- **Direct Seasonal Tariff Guide**: ₹1,850 – ₹5,800 INR per night (varies by suite tier and peak festival dates)
 - **Accepted Payments**: INR via Cash, UPI, Credit Card, Debit Card
 
 ================================================================================
@@ -38,14 +38,14 @@ Shakuntala Palace sits directly behind Puri Hotel on Gopal Ballabh Road in the S
 
 Key building facilities present across guest stays:
 - Air-conditioned rooms with ceiling fans and attached Western bathrooms (24/7 hot & cold water)
-- Private attached sit-out balconies on 5 of 6 room tiers catching Bay of Bengal sea breezes
+- Private attached sit-out balconies on 6 of 8 room tiers catching Bay of Bengal sea breezes
 - Full-building passenger elevator (lift) access serving upper floors for senior citizens
 - Dedicated on-site courtyard guest parking near Swargadwar
 - Complimentary high-speed Wi-Fi and wall-mounted LED TVs
 - Rooftop coastal terrace, generator power backup, intercom, and 24/7 front desk
 
 ================================================================================
-SECTION 3: ALL 6 VERIFIED ROOM & SUITE CATEGORIES
+SECTION 3: ALL 8 VERIFIED ROOM & SUITE CATEGORIES
 ================================================================================
 
 ### 3.1 Partial Sea-View Balcony Room (Category 01)
@@ -96,6 +96,22 @@ SECTION 3: ALL 6 VERIFIED ROOM & SUITE CATEGORIES
 - **Direct Starting Rate**: ₹5,800 / night
 - **Highlights**: Twin full double beds for families & senior pilgrims, separate sofa & armchair lounge, LED TV, wide sunlit glass balcony, priority temple concierge.
 
+### 3.7 Deluxe Room (Category 07 — Direct Value)
+- **Floor Area**: 240 sq.ft
+- **Bedding**: 1 Queen Double Bed
+- **Max Occupancy**: 2 Guests
+- **Outdoor Feature**: Sunlit Window
+- **Direct Starting Rate**: ₹1,850 / night
+- **Highlights**: Crisp white double bedding with cushioned headboard & AC, private loveseat sofa, coffee table, attached Western bath with 24/7 hot & cold water, elevator access & Wi-Fi.
+
+### 3.8 Super Deluxe Room (Category 08 — Spacious Upgrade)
+- **Floor Area**: 290 sq.ft
+- **Bedding**: 1 King Bed
+- **Max Occupancy**: 3 Guests
+- **Outdoor Feature**: Private Sliding Balcony
+- **Direct Starting Rate**: ₹2,500 / night
+- **Highlights**: Upholstered leatherette headboard with king bed, private sliding glass balcony with seating chairs, dedicated lounge sofa, AC, ceiling fan, wall-mounted TV, elevator access & Wi-Fi.
+
 ================================================================================
 SECTION 4: ALL 8 HOTEL SERVICES & GUEST CONCIERGE DIRECTORY
 ================================================================================
@@ -134,7 +150,7 @@ Q2: How far is Shakuntala Palace from Puri Sea Beach and Shree Jagannath Temple?
 A2: Puri Sea Beach / Golden Beach is 100 meters (~2-minute walk) away; Shree Jagannath Temple (Singhadwara) is 2.0 km (~8-minute drive) away.
 
 Q3: Does Shakuntala Palace have lift access, parking, AC balcony rooms, and Wi-Fi?
-A3: Yes. All rooms include AC, TV, attached Western bathrooms with hot water, and Wi-Fi; 5 of 6 room tiers include balconies, and the building offers passenger elevator access and on-site courtyard parking.
+A3: Yes. All rooms include AC, TV, attached Western bathrooms with hot water, and Wi-Fi; 6 of 8 room tiers include balconies, and the building offers passenger elevator access and on-site courtyard parking.
 
 Q4: What room types are available for 3, 4, or 5 family members?
 A4: Teak Ceiling Triple Family Room (370 sq.ft, 1 King + 1 Single bed, up to 4 guests, from ₹4,600) and Grand Four-Bed Palace Family Suite (460 sq.ft, 2 Double beds + sofa lounge, up to 5 guests, from ₹5,800).

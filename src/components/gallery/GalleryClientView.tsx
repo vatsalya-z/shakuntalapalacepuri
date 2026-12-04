@@ -402,7 +402,7 @@ export function GalleryClientView() {
               href="/rooms"
               className="native-tap self-start sm:self-end inline-flex items-center gap-2 rounded-full bg-alabaster px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-obsidian hairline-border hover:bg-ivory transition-colors"
             >
-              Inspect 6 Room Categories
+              Inspect 8 Room Categories
               <ArrowUpRight className="h-3.5 w-3.5 text-terracotta" />
             </Link>
           </Reveal>
@@ -708,7 +708,7 @@ export function GalleryClientView() {
           <div className="mt-14 rounded-3xl bg-sand p-7 sm:p-9 hairline-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-terracotta">
-                Compare 6 Room Categories
+                Compare 8 Room Categories
               </p>
               <h3 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian mt-1.5">
                 Explore Room Sizes, Balcony Views &amp; Direct Tariffs

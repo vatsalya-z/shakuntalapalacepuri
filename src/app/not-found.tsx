@@ -39,7 +39,7 @@ export default function NotFound() {
             className="native-tap inline-flex items-center gap-2 rounded-full bg-brass hover:bg-[#a88a55] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-midnight transition-colors"
           >
             <BedDouble className="h-3.5 w-3.5" />
-            <span>View 6 Room Types</span>
+            <span>View 8 Room Types</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
 
