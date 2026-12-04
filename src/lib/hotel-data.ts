@@ -105,8 +105,8 @@ export const HOTEL_BRAND = {
   name: "Shakuntala Palace",
   fullName: "Hotel Shakuntala Palace, Puri",
   tagline: "Modern Indian Coastal Luxury by the Sacred Shore",
-  domain: "https://shakuntalapalacepuri.co.in",
-  host: "shakuntalapalacepuri.co.in",
+  domain: "https://www.shakuntalapalacepuri.co.in",
+  host: "www.shakuntalapalacepuri.co.in",
   gmbUrl: "https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7",
   address: {
     street: "Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar",

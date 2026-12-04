@@ -30,7 +30,7 @@ export function usePreloader() {
  * top ScrollProgress indicator, and Preloader completion coordination.
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const [isPreloaderDone, setIsPreloaderDone] = useState(false);
+  const [isPreloaderDone, setIsPreloaderDone] = useState(true);
 
   const markPreloaderDone = useCallback(() => {
     setIsPreloaderDone(true);

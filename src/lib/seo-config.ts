@@ -35,7 +35,7 @@ export const SEO_METADATA = {
 export const ROOMS_METADATA = {
   title: "Rooms & Sea-View Balconies Near Golden Beach",
   description:
-    "Compare 6 verified AC room types at Shakuntala Palace Puri — Sea-View Balcony Rooms, Deluxe King, Triple Family & 4-Bed Palace Suite near beach.",
+    "Compare 8 verified AC room categories (from ₹1,850/night) at Shakuntala Palace Puri — Deluxe, Super Deluxe, Sea-View Balcony & 4-Bed Family Suite.",
   keywords: [
     "Shakuntala Palace Puri rooms",
     "sea view balcony rooms in Puri Golden Beach",

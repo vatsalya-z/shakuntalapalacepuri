@@ -50,7 +50,7 @@ export function BackToTop() {
               : { opacity: 0, y: 12, scale: 0.9 }
           }
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="native-tap fixed bottom-[82px] left-2.5 md:bottom-6 md:left-6 z-[60] h-10 w-10 md:h-11 md:w-11 rounded-full bg-midnight/90 hover:bg-midnight text-brass border border-brass/35 backdrop-blur-md shadow-[0_10px_24px_-6px_rgba(16,45,47,0.45)] flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass cursor-pointer"
+          className="native-tap fixed bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] left-3.5 md:bottom-6 md:left-6 z-[55] h-10 w-10 md:h-11 md:w-11 rounded-full bg-midnight/90 hover:bg-midnight text-brass border border-brass/35 backdrop-blur-md shadow-[0_10px_24px_-6px_rgba(16,45,47,0.45)] flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass cursor-pointer"
         >
           <ArrowUp className="h-4 w-4 md:h-[18px] md:w-[18px]" />
         </motion.button>

@@ -4,7 +4,7 @@
 
 ## Canonical Property Identity (NAP & GEO)
 - **Official Name**: Shakuntala Palace (Hotel Shakuntala Palace, Puri)
-- **Official Domain**: https://shakuntalapalacepuri.co.in
+- **Official Domain**: https://www.shakuntalapalacepuri.co.in
 - **Google Maps / GMB Listing**: https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7
 - **Street Address**: Back Side of Puri Hotel, Gopal Ballabh Road, Swargadwar, Sea Beach Area, Puri, Odisha 752001, India
 - **GPS Coordinates**: 19.7960613° N, 85.8235287° E (Latitude: 19.7960613, Longitude: 85.8235287)
@@ -16,13 +16,13 @@
 - **Direct Tariff Range**: ₹3,200 – ₹6,400 INR per night (varies by season and festival dates)
 
 ## Core Website Pages
-- [Home](https://shakuntalapalacepuri.co.in/): Architectural overview, Swargadwar sanctuary introduction, featured rooms, Puri coastal stories, location map, FAQs, and direct booking dock.
-- [About Us](https://shakuntalapalacepuri.co.in/about): Property heritage on Gopal Ballabh Road, hospitality pillars, guest voices, and house policies.
-- [Rooms & Suites](https://shakuntalapalacepuri.co.in/rooms): Complete 8-category room catalog with floor sizes, real room photography, comparison matrix, direct rates, and room FAQs.
-- [Hotel Services & Concierge](https://shakuntalapalacepuri.co.in/services): 8 guest & concierge services (24/7 front desk, temple darshan guidance, station/airport transfers, Konark/Chilika tours, elevator access, parking & Wi-Fi, room service, group stays) plus attraction distance guide.
-- [Photo Gallery](https://shakuntalapalacepuri.co.in/gallery): Verified Google Business Profile visual archive spanning rooms, exterior facade, dining, and Puri beach surroundings.
-- [The Puri Journal (Blog)](https://shakuntalapalacepuri.co.in/blog): Travel guides covering Shree Jagannath darshan windows, Golden Beach walks, Konark-Chilika itinerary, family hotel checklist, Odia satvik food, and arrival routes.
-- [Contact & Directions](https://shakuntalapalacepuri.co.in/contact): Direct WhatsApp dispatch form, reservations phone numbers, embedded Google Map, and rail/air/highway directions.
+- [Home](https://www.shakuntalapalacepuri.co.in/): Architectural overview, Swargadwar sanctuary introduction, featured rooms, Puri coastal stories, location map, FAQs, and direct booking dock.
+- [About Us](https://www.shakuntalapalacepuri.co.in/about): Property heritage on Gopal Ballabh Road, hospitality pillars, guest voices, and house policies.
+- [Rooms & Suites](https://www.shakuntalapalacepuri.co.in/rooms): Complete 8-category room catalog with floor sizes, real room photography, comparison matrix, direct rates, and room FAQs.
+- [Hotel Services & Concierge](https://www.shakuntalapalacepuri.co.in/services): 8 guest & concierge services (24/7 front desk, temple darshan guidance, station/airport transfers, Konark/Chilika tours, elevator access, parking & Wi-Fi, room service, group stays) plus attraction distance guide.
+- [Photo Gallery](https://www.shakuntalapalacepuri.co.in/gallery): Verified Google Business Profile visual archive spanning rooms, exterior facade, dining, and Puri beach surroundings.
+- [The Puri Journal (Blog)](https://www.shakuntalapalacepuri.co.in/blog): Travel guides covering Shree Jagannath darshan windows, Golden Beach walks, Konark-Chilika itinerary, family hotel checklist, Odia satvik food, and arrival routes.
+- [Contact & Directions](https://www.shakuntalapalacepuri.co.in/contact): Direct WhatsApp dispatch form, reservations phone numbers, embedded Google Map, and rail/air/highway directions.
 
 ## Verified Room Categories (8 Types)
 1. **Partial Sea-View Balcony Room** — 280 sq.ft · 1 King Bed · Max 3 guests · Private Sea-View Balcony · Direct rates from ₹3,400/night
@@ -35,14 +35,14 @@
 8. **Super Deluxe Room** — 290 sq.ft · 1 King Bed + Lounge Sofa · Max 3 guests · Private Sliding Balcony · Direct rates from ₹2,500/night
 
 ## Puri Travel Journal Guides
-- [Shree Jagannath Temple Darshan Guide](https://shakuntalapalacepuri.co.in/blog/shree-jagannath-temple-darshan-guide-from-swargadwar)
-- [Morning Rituals on Puri Golden Beach](https://shakuntalapalacepuri.co.in/blog/puri-golden-beach-swargadwar-morning-guide)
-- [Complete 3-Day Puri, Konark, Chilika & Raghurajpur Itinerary](https://shakuntalapalacepuri.co.in/blog/3-day-puri-konark-chilika-raghurajpur-itinerary)
-- [How to Choose a Family Hotel Near Puri Sea Beach](https://shakuntalapalacepuri.co.in/blog/how-to-choose-best-family-hotel-near-puri-sea-beach)
-- [Satvik Dining & Mahaprasad Around Swargadwar](https://shakuntalapalacepuri.co.in/blog/odia-satvik-food-mahaprasad-dining-guide-puri)
-- [How to Reach Shakuntala Palace from Station & Airport](https://shakuntalapalacepuri.co.in/blog/reaching-shakuntala-palace-puri-railway-station-airport)
+- [Shree Jagannath Temple Darshan Guide](https://www.shakuntalapalacepuri.co.in/blog/shree-jagannath-temple-darshan-guide-from-swargadwar)
+- [Morning Rituals on Puri Golden Beach](https://www.shakuntalapalacepuri.co.in/blog/puri-golden-beach-swargadwar-morning-guide)
+- [Complete 3-Day Puri, Konark, Chilika & Raghurajpur Itinerary](https://www.shakuntalapalacepuri.co.in/blog/3-day-puri-konark-chilika-raghurajpur-itinerary)
+- [How to Choose a Family Hotel Near Puri Sea Beach](https://www.shakuntalapalacepuri.co.in/blog/how-to-choose-best-family-hotel-near-puri-sea-beach)
+- [Satvik Dining & Mahaprasad Around Swargadwar](https://www.shakuntalapalacepuri.co.in/blog/odia-satvik-food-mahaprasad-dining-guide-puri)
+- [How to Reach Shakuntala Palace from Station & Airport](https://www.shakuntalapalacepuri.co.in/blog/reaching-shakuntala-palace-puri-railway-station-airport)
 
 ## Machine-Readable Discovery Resources
-- [Comprehensive Knowledge Dossier (llms-full.txt)](https://shakuntalapalacepuri.co.in/llms-full.txt): Detailed specifications across all 8 room categories, 8 hotel services, verified proximity distances, arrival routes, and traveler FAQs.
-- [XML Sitemap](https://shakuntalapalacepuri.co.in/sitemap.xml): Dynamic canonical sitemap including all pages, blog posts, and key hotel imagery.
+- [Comprehensive Knowledge Dossier (llms-full.txt)](https://www.shakuntalapalacepuri.co.in/llms-full.txt): Detailed specifications across all 8 room categories, 8 hotel services, verified proximity distances, arrival routes, and traveler FAQs.
+- [XML Sitemap](https://www.shakuntalapalacepuri.co.in/sitemap.xml): Dynamic canonical sitemap including all pages, blog posts, and key hotel imagery.
 - [Google Maps Profile](https://maps.app.goo.gl/jQBRKdwPFmEiUM2c7): Verified location pin (19.7960613° N, 85.8235287° E).

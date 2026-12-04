@@ -67,7 +67,7 @@ export function GlobalFloatingCta() {
       {/* Mobile Circular Floating Action Buttons (Compact Icon Only, Positioned cleanly above Bottom Nav) */}
       <div
         aria-label="Mobile contact actions"
-        className="md:hidden fixed bottom-[82px] right-2.5 z-[60] flex flex-col items-center gap-2"
+        className="md:hidden fixed bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] right-3.5 z-[55] flex flex-col items-center gap-2.5"
       >
         <a
           href={HOTEL_BRAND.contact.primaryPhoneHref}

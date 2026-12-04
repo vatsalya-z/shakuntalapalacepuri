@@ -11,7 +11,6 @@ import {
 import { HotelJsonLd } from "@/components/seo/HotelJsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { Preloader } from "@/components/motion/Preloader";
 import { BookingProvider } from "@/components/booking/BookingContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -125,12 +124,6 @@ export default function RootLayout({
       className={`${lora.variable} ${plusJakarta.variable}`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{if(sessionStorage.getItem("sp_preloader_seen")==="1"){document.documentElement.dataset.preloaded="1"}}catch(e){}',
-          }}
-        />
         <link
           rel="alternate"
           type="text/plain"
@@ -148,7 +141,6 @@ export default function RootLayout({
         <HotelJsonLd />
         <GoogleAnalytics />
         <MotionProvider>
-          <Preloader />
           <BookingProvider>
             <Navbar />
             <main id="main-content">{children}</main>
