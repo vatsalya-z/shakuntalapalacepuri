@@ -123,12 +123,12 @@ export const HOTEL_BRAND = {
     display: "19.7961° N · 85.8235° E",
   },
   contact: {
-    primaryPhone: "+91 94390 01586",
-    primaryPhoneHref: "tel:+919439001586",
+    primaryPhone: "+91 85218 06846",
+    primaryPhoneHref: "tel:+918521806846",
     secondaryPhone: "+91 87633 02862",
     tertiaryPhone: "+91 92386 87026",
-    whatsappNumber: "919439001586",
-    whatsappUrl: "https://wa.me/919439001586",
+    whatsappNumber: "918521806846",
+    whatsappUrl: "https://wa.me/918521806846",
     email: "reservations@shakuntalapalacepuri.co.in",
     alternateEmail: "hotelshakuntala@gmail.com",
   },
@@ -908,7 +908,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-transfers",
     question: "Can the hotel arrange Puri Railway Station or Bhubaneswar Airport pickup?",
     answer:
-      "Yes. Puri Railway Station is 3.2 km (10 minutes) away and Biju Patnaik International Airport in Bhubaneswar is 62 km (90 minutes) away. Contact our reservations desk on +91 94390 01586 or WhatsApp to pre-arrange a private car.",
+      "Yes. Puri Railway Station is 3.2 km (10 minutes) away and Biju Patnaik International Airport in Bhubaneswar is 62 km (90 minutes) away. Contact our reservations desk on +91 85218 06846 or WhatsApp to pre-arrange a private car.",
   },
   {
     id: "faq-direct-booking",

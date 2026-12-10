@@ -235,7 +235,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "3. Direct Room Verification Over WhatsApp",
         paragraphs: [
-          "Booking portals rarely guarantee floor level or balcony orientation. When you contact Shakuntala Palace directly on WhatsApp (+91 94390 01586), our front desk can share a live room video, confirm adjoining rooms for families, and lock transparent direct rates with zero hidden fees.",
+          "Booking portals rarely guarantee floor level or balcony orientation. When you contact Shakuntala Palace directly on WhatsApp (+91 85218 06846), our front desk can share a live room video, confirm adjoining rooms for families, and lock transparent direct rates with zero hidden fees.",
         ],
       },
     ],

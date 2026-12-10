@@ -77,7 +77,7 @@ export const ABOUT_METADATA = {
 export const CONTACT_METADATA = {
   title: "Contact & Directions — Gopal Ballabh Road",
   description:
-    "Contact Shakuntala Palace Puri directly via WhatsApp or call (+91 94390 01586). Behind Puri Hotel, Gopal Ballabh Road, Swargadwar, Puri 752001.",
+    "Contact Shakuntala Palace Puri directly via WhatsApp or call (+91 85218 06846). Behind Puri Hotel, Gopal Ballabh Road, Swargadwar, Puri 752001.",
   keywords: [
     "Shakuntala Palace Puri phone number",
     "Shakuntala Palace Puri WhatsApp booking",

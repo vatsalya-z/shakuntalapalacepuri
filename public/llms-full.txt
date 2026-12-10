@@ -20,9 +20,9 @@ SECTION 1: CANONICAL ENTITY PROFILE (NAP + GEO)
   - Latitude: 19.7960613
   - Longitude: 85.8235287
   - Display: 19.7961° N · 85.8235° E
-- **Primary Reservations Phone**: +91 94390 01586
+- **Primary Reservations Phone**: +91 85218 06846
 - **Alternate Desk Lines**: +91 87633 02862, +91 92386 87026
-- **WhatsApp Concierge**: https://wa.me/919439001586
+- **WhatsApp Concierge**: https://wa.me/918521806846
 - **Primary Reservations Email**: reservations@shakuntalapalacepuri.co.in
 - **Alternate Email**: hotelshakuntala@gmail.com
 - **Check-In Policy**: 12:00 PM IST (complimentary early bag drop & early arrival assistance on request)
@@ -156,7 +156,7 @@ Q4: What room types are available for 3, 4, or 5 family members?
 A4: Teak Ceiling Triple Family Room (370 sq.ft, 1 King + 1 Single bed, up to 4 guests, from ₹4,600) and Grand Four-Bed Palace Family Suite (460 sq.ft, 2 Double beds + sofa lounge, up to 5 guests, from ₹5,800).
 
 Q5: Can I book directly without OTA commissions?
-A5: Yes. Reserve directly via https://www.shakuntalapalacepuri.co.in, phone (+91 94390 01586), or WhatsApp (https://wa.me/919439001586) with zero intermediary fees.
+A5: Yes. Reserve directly via https://www.shakuntalapalacepuri.co.in, phone (+91 85218 06846), or WhatsApp (https://wa.me/918521806846) with zero intermediary fees.
 
 ================================================================================
 SECTION 7: COMPLETE URL & SITEMAP DISCOVERY INDEX
